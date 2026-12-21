@@ -1,0 +1,7 @@
+{
+  "claims_analyzed": 75,
+  "predicted_denials": 17,
+  "threshold": 0.3,
+  "model": "random_forest.joblib",
+  "warning": "Synthetic labels and rules are used. Model explanations are not confirmed real-world denial causes."
+}

@@ -1,0 +1,17 @@
+{
+  "total_claims": 500,
+  "total_billed_amount": 329363.73,
+  "average_billed_amount": 658.72746,
+  "median_billed_amount": 486.635,
+  "denial_distribution": {
+    "0": 391,
+    "1": 109
+  },
+  "data_source": {
+    "project_synthetic_generator": 500
+  },
+  "label_source": {
+    "synthetic_rule": 500
+  },
+  "interpretation": "All denial patterns are based on synthetic rule-derived labels. They are not real payer denial statistics."
+}

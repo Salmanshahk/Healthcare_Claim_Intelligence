@@ -1,0 +1,69 @@
+{
+  "dataset": {
+    "train_rows": 350,
+    "validation_rows": 75,
+    "test_rows": 75,
+    "feature_count": 24,
+    "target": "denial_label",
+    "traceability_column_excluded": "source_row_index"
+  },
+  "models": {
+    "logistic_regression": {
+      "validation_threshold": {
+        "threshold": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f2_score": 1.0
+      },
+      "test_metrics": {
+        "threshold": 0.05,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "f2_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "confusion_matrix": [
+          [
+            59,
+            0
+          ],
+          [
+            0,
+            16
+          ]
+        ]
+      }
+    },
+    "random_forest": {
+      "validation_threshold": {
+        "threshold": 0.3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f2_score": 1.0
+      },
+      "test_metrics": {
+        "threshold": 0.3,
+        "accuracy": 0.9866666666666667,
+        "precision": 0.9411764705882353,
+        "recall": 1.0,
+        "f1_score": 0.9696969696969697,
+        "f2_score": 0.9876543209876543,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "confusion_matrix": [
+          [
+            58,
+            1
+          ],
+          [
+            0,
+            16
+          ]
+        ]
+      }
+    }
+  },
+  "warning": "All labels originate from synthetic rules. Metrics measure performance on this synthetic dataset, not real-world payer behavior."
+}

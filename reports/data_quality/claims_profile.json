@@ -1,0 +1,299 @@
+{
+  "dataset": "data/synthetic/claims_synthetic.csv",
+  "row_count": 500,
+  "column_count": 18,
+  "columns": [
+    "claim_id",
+    "patient_id",
+    "service_date",
+    "provider_id",
+    "payer",
+    "procedure_code",
+    "diagnosis_code",
+    "billed_amount",
+    "allowed_amount",
+    "paid_amount",
+    "claim_status",
+    "denial_label",
+    "label_source",
+    "data_source",
+    "prior_auth_required",
+    "prior_auth_present",
+    "coding_mismatch_flag",
+    "duplicate_flag"
+  ],
+  "missing_required_columns": [],
+  "duplicate_rows": 0,
+  "duplicate_claim_ids": 0,
+  "missing_values": [
+    {
+      "column": "claim_id",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "patient_id",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "service_date",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "provider_id",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "payer",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "procedure_code",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "diagnosis_code",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "billed_amount",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "allowed_amount",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "paid_amount",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "claim_status",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "denial_label",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "label_source",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "data_source",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "prior_auth_required",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "prior_auth_present",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "coding_mismatch_flag",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column": "duplicate_flag",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    }
+  ],
+  "numeric_summary": {
+    "procedure_code": {
+      "count": 500.0,
+      "mean": 88569.45,
+      "std": 11197.85,
+      "min": 71046.0,
+      "25%": 80053.0,
+      "50%": 93000.0,
+      "75%": 99213.0,
+      "max": 99214.0
+    },
+    "billed_amount": {
+      "count": 500.0,
+      "mean": 658.73,
+      "std": 603.94,
+      "min": 45.99,
+      "25%": 271.28,
+      "50%": 486.64,
+      "75%": 802.96,
+      "max": 5034.42
+    },
+    "allowed_amount": {
+      "count": 500.0,
+      "mean": 473.83,
+      "std": 435.02,
+      "min": 35.27,
+      "25%": 202.41,
+      "50%": 348.36,
+      "75%": 584.38,
+      "max": 3614.77
+    },
+    "paid_amount": {
+      "count": 500.0,
+      "mean": 209.83,
+      "std": 322.27,
+      "min": 0.0,
+      "25%": 14.57,
+      "50%": 102.92,
+      "75%": 254.06,
+      "max": 2935.68
+    },
+    "denial_label": {
+      "count": 500.0,
+      "mean": 0.22,
+      "std": 0.41,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 1.0
+    },
+    "prior_auth_required": {
+      "count": 500.0,
+      "mean": 0.3,
+      "std": 0.46,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    "prior_auth_present": {
+      "count": 500.0,
+      "mean": 0.92,
+      "std": 0.28,
+      "min": 0.0,
+      "25%": 1.0,
+      "50%": 1.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    "coding_mismatch_flag": {
+      "count": 500.0,
+      "mean": 0.13,
+      "std": 0.33,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 1.0
+    },
+    "duplicate_flag": {
+      "count": 500.0,
+      "mean": 0.03,
+      "std": 0.17,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 1.0
+    }
+  },
+  "categorical_summary": {
+    "claim_id": {
+      "SYN-CLM-000001": 1,
+      "SYN-CLM-000002": 1,
+      "SYN-CLM-000003": 1,
+      "SYN-CLM-000004": 1,
+      "SYN-CLM-000005": 1,
+      "SYN-CLM-000006": 1,
+      "SYN-CLM-000007": 1,
+      "SYN-CLM-000008": 1,
+      "SYN-CLM-000009": 1,
+      "SYN-CLM-000010": 1
+    },
+    "patient_id": {
+      "SYN-PAT-000232": 7,
+      "SYN-PAT-000070": 6,
+      "SYN-PAT-000030": 5,
+      "SYN-PAT-000218": 5,
+      "SYN-PAT-000164": 5,
+      "SYN-PAT-000177": 5,
+      "SYN-PAT-000152": 5,
+      "SYN-PAT-000056": 5,
+      "SYN-PAT-000064": 5,
+      "SYN-PAT-000061": 5
+    },
+    "service_date": {
+      "2025-07-22": 6,
+      "2025-02-21": 6,
+      "2025-06-08": 6,
+      "2025-07-02": 5,
+      "2025-03-02": 5,
+      "2025-10-12": 4,
+      "2025-10-18": 4,
+      "2025-06-02": 4,
+      "2025-02-25": 4,
+      "2025-08-20": 4
+    },
+    "provider_id": {
+      "SYN-PROV-0006": 14,
+      "SYN-PROV-0022": 12,
+      "SYN-PROV-0012": 12,
+      "SYN-PROV-0024": 12,
+      "SYN-PROV-0054": 11,
+      "SYN-PROV-0014": 11,
+      "SYN-PROV-0073": 10,
+      "SYN-PROV-0052": 10,
+      "SYN-PROV-0061": 10,
+      "SYN-PROV-0011": 9
+    },
+    "payer": {
+      "Payer-B": 175,
+      "Payer-A": 163,
+      "Payer-C": 162
+    },
+    "diagnosis_code": {
+      "I10": 110,
+      "J06.9": 109,
+      "E11.9": 101,
+      "M54.5": 92,
+      "R51.9": 88
+    },
+    "claim_status": {
+      "paid": 391,
+      "denied": 109
+    },
+    "label_source": {
+      "synthetic_rule": 500
+    },
+    "data_source": {
+      "project_synthetic_generator": 500
+    }
+  },
+  "date_summary": {
+    "valid_dates": 500,
+    "invalid_dates": 0,
+    "earliest_service_date": "2025-01-02",
+    "latest_service_date": "2025-12-31"
+  },
+  "label_summary": {
+    "distribution": {
+      "0": 391,
+      "1": 109
+    },
+    "provenance": {
+      "synthetic_rule": 500
+    }
+  }
+}
