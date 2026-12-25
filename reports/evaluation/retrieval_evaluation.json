@@ -1,0 +1,370 @@
+{
+  "evaluation_type": "hybrid_policy_retrieval",
+  "relevance_definition": "A retrieved chunk is relevant when its filename and page match the expected document and one of the expected pages.",
+  "total_questions": 6,
+  "ks": [
+    1,
+    3,
+    5
+  ],
+  "candidate_k": 10,
+  "metrics": {
+    "recall_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 1.0,
+    "average_term_coverage": 1.0,
+    "hit_rate_at_max_k": 1.0
+  },
+  "per_question": [
+    {
+      "id": "RAG001",
+      "question": "What is the waiting period for pre-existing diseases?",
+      "expected_document": "sample_policy.pdf",
+      "expected_pages": [
+        1
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "b64db5acef2e2886962f",
+          "rrf_score": 0.03278688524590164,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "3d4f36f3b4f193206efd",
+          "rrf_score": 0.03225806451612903,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "rrf_score": 0.03149801587301587,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "0ab6aad6e8966c5964c1",
+          "rrf_score": 0.03125763125763126,
+          "relevant": true
+        },
+        {
+          "rank": 5,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "38e8a642e0f695cf0262",
+          "rrf_score": 0.031009615384615385,
+          "relevant": false
+        }
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "matched_terms": [
+        "36 months",
+        "continuous coverage"
+      ],
+      "missing_terms": [],
+      "term_coverage": 1.0
+    },
+    {
+      "id": "RAG002",
+      "question": "What is the initial waiting period under the policy?",
+      "expected_document": "sample_policy.pdf",
+      "expected_pages": [
+        1
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "b64db5acef2e2886962f",
+          "rrf_score": 0.032266458495966696,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "0ab6aad6e8966c5964c1",
+          "rrf_score": 0.032266458495966696,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "rrf_score": 0.03225806451612903,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "d8b9b08d025729b16d8a",
+          "rrf_score": 0.031009615384615385,
+          "relevant": true
+        },
+        {
+          "rank": 5,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "3d4f36f3b4f193206efd",
+          "rrf_score": 0.031009615384615385,
+          "relevant": false
+        }
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "matched_terms": [
+        "30 days",
+        "accidents"
+      ],
+      "missing_terms": [],
+      "term_coverage": 1.0
+    },
+    {
+      "id": "RAG003",
+      "question": "What is the waiting period for cataract surgery?",
+      "expected_document": "sample_policy.pdf",
+      "expected_pages": [
+        1
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "0ab6aad6e8966c5964c1",
+          "rrf_score": 0.032266458495966696,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "b64db5acef2e2886962f",
+          "rrf_score": 0.032266458495966696,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "rrf_score": 0.03225806451612903,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "38e8a642e0f695cf0262",
+          "rrf_score": 0.030776515151515152,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "d8b9b08d025729b16d8a",
+          "rrf_score": 0.030776515151515152,
+          "relevant": true
+        }
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "matched_terms": [
+        "24 months",
+        "cataract"
+      ],
+      "missing_terms": [],
+      "term_coverage": 1.0
+    },
+    {
+      "id": "RAG004",
+      "question": "What should happen if a reimbursement claim is missing a discharge summary?",
+      "expected_document": "sample_policy.pdf",
+      "expected_pages": [
+        2
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "rrf_score": 0.03278688524590164,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "38e8a642e0f695cf0262",
+          "rrf_score": 0.03225806451612903,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "d8b9b08d025729b16d8a",
+          "rrf_score": 0.03149801587301587,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "3d4f36f3b4f193206efd",
+          "rrf_score": 0.03149801587301587,
+          "relevant": true
+        },
+        {
+          "rank": 5,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "0ab6aad6e8966c5964c1",
+          "rrf_score": 0.015384615384615385,
+          "relevant": false
+        }
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "matched_terms": [
+        "missing document",
+        "request",
+        "pending"
+      ],
+      "missing_terms": [],
+      "term_coverage": 1.0
+    },
+    {
+      "id": "RAG005",
+      "question": "How should an expense exceeding a policy sub-limit be handled?",
+      "expected_document": "sample_policy.pdf",
+      "expected_pages": [
+        2
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "rrf_score": 0.03278688524590164,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "0ab6aad6e8966c5964c1",
+          "rrf_score": 0.031754032258064516,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "3d4f36f3b4f193206efd",
+          "rrf_score": 0.03149801587301587,
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "38e8a642e0f695cf0262",
+          "rrf_score": 0.03128054740957967,
+          "relevant": true
+        },
+        {
+          "rank": 5,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "d8b9b08d025729b16d8a",
+          "rrf_score": 0.03125763125763126,
+          "relevant": false
+        }
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "matched_terms": [
+        "sub-limit",
+        "applicable limit"
+      ],
+      "missing_terms": [],
+      "term_coverage": 1.0
+    },
+    {
+      "id": "RAG006",
+      "question": "What should a denial decision explain?",
+      "expected_document": "sample_policy.pdf",
+      "expected_pages": [
+        2
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "rrf_score": 0.03278688524590164,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "38e8a642e0f695cf0262",
+          "rrf_score": 0.03225806451612903,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "filename": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "3d4f36f3b4f193206efd",
+          "rrf_score": 0.031746031746031744,
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "d8b9b08d025729b16d8a",
+          "rrf_score": 0.031009615384615385,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "filename": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "b64db5acef2e2886962f",
+          "rrf_score": 0.015625,
+          "relevant": false
+        }
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "matched_terms": [
+        "policy clause",
+        "facts"
+      ],
+      "missing_terms": [],
+      "term_coverage": 1.0
+    }
+  ]
+}

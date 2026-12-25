@@ -3,7 +3,6 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
-from unittest import result
 
 from hci.rag.context import build_policy_context
 from hci.rag.generator import (

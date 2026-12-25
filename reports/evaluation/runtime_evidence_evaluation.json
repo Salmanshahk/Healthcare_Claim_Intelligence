@@ -1,0 +1,415 @@
+{
+  "evaluation_type": "runtime_lexical_evidence_assessment",
+  "assessment_type": "lexical_heuristic",
+  "total_questions": 10,
+  "metrics": {
+    "classification_accuracy": 1.0,
+    "correct_predictions": 10,
+    "incorrect_predictions": 0
+  },
+  "category_metrics": {
+    "supported": {
+      "count": 6,
+      "correct": 6,
+      "accuracy": 1.0
+    },
+    "partial": {
+      "count": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "unsupported": {
+      "count": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    }
+  },
+  "confusion_matrix": {
+    "supported": {
+      "supported": 6,
+      "partial": 0,
+      "unsupported": 0
+    },
+    "partial": {
+      "supported": 0,
+      "partial": 1,
+      "unsupported": 0
+    },
+    "unsupported": {
+      "supported": 0,
+      "partial": 0,
+      "unsupported": 3
+    }
+  },
+  "per_question": [
+    {
+      "id": "EVD001",
+      "question": "What is the waiting period for pre-existing diseases?",
+      "expected_status": "supported",
+      "observed_status": "supported",
+      "status_match": true,
+      "classification_reason": "complete_lexical_coverage",
+      "lexical_coverage": 1.0,
+      "matched_terms": [
+        "waiting",
+        "period",
+        "pre",
+        "existing",
+        "diseases"
+      ],
+      "missing_terms": [],
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "b64db5acef2e2886962f",
+          "page": 1,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "3d4f36f3b4f193206efd",
+          "page": 2,
+          "rrf_score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "page": 2,
+          "rrf_score": 0.03149801587301587
+        }
+      ]
+    },
+    {
+      "id": "EVD002",
+      "question": "What is the initial waiting period under the policy?",
+      "expected_status": "supported",
+      "observed_status": "supported",
+      "status_match": true,
+      "classification_reason": "complete_lexical_coverage",
+      "lexical_coverage": 1.0,
+      "matched_terms": [
+        "initial",
+        "waiting",
+        "period"
+      ],
+      "missing_terms": [],
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "b64db5acef2e2886962f",
+          "page": 1,
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "0ab6aad6e8966c5964c1",
+          "page": 1,
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "page": 2,
+          "rrf_score": 0.03225806451612903
+        }
+      ]
+    },
+    {
+      "id": "EVD003",
+      "question": "What is the cataract sub-limit?",
+      "expected_status": "supported",
+      "observed_status": "supported",
+      "status_match": true,
+      "classification_reason": "complete_lexical_coverage",
+      "lexical_coverage": 1.0,
+      "matched_terms": [
+        "cataract",
+        "sub"
+      ],
+      "missing_terms": [],
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "0ab6aad6e8966c5964c1",
+          "page": 1,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "page": 2,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "b64db5acef2e2886962f",
+          "page": 1,
+          "rrf_score": 0.03125763125763126
+        }
+      ]
+    },
+    {
+      "id": "EVD004",
+      "question": "What documents are required for reimbursement claims?",
+      "expected_status": "supported",
+      "observed_status": "supported",
+      "status_match": true,
+      "classification_reason": "complete_lexical_coverage",
+      "lexical_coverage": 1.0,
+      "matched_terms": [
+        "documents",
+        "required",
+        "reimbursement"
+      ],
+      "missing_terms": [],
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "38e8a642e0f695cf0262",
+          "page": 2,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "page": 2,
+          "rrf_score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "0ab6aad6e8966c5964c1",
+          "page": 1,
+          "rrf_score": 0.03125763125763126
+        }
+      ]
+    },
+    {
+      "id": "EVD005",
+      "question": "What should happen if a reimbursement claim is missing a discharge summary?",
+      "expected_status": "supported",
+      "observed_status": "supported",
+      "status_match": true,
+      "classification_reason": "complete_lexical_coverage",
+      "lexical_coverage": 1.0,
+      "matched_terms": [
+        "reimbursement",
+        "missing",
+        "discharge",
+        "summary"
+      ],
+      "missing_terms": [],
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "page": 2,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "38e8a642e0f695cf0262",
+          "page": 2,
+          "rrf_score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "d8b9b08d025729b16d8a",
+          "page": 1,
+          "rrf_score": 0.03149801587301587
+        }
+      ]
+    },
+    {
+      "id": "EVD006",
+      "question": "What should a denial decision explain?",
+      "expected_status": "supported",
+      "observed_status": "supported",
+      "status_match": true,
+      "classification_reason": "complete_lexical_coverage",
+      "lexical_coverage": 1.0,
+      "matched_terms": [
+        "denial",
+        "decision",
+        "explain"
+      ],
+      "missing_terms": [],
+      "retrieved_pages": [
+        2
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "page": 2,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "38e8a642e0f695cf0262",
+          "page": 2,
+          "rrf_score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "3d4f36f3b4f193206efd",
+          "page": 2,
+          "rrf_score": 0.031746031746031744
+        }
+      ]
+    },
+    {
+      "id": "EVD007",
+      "question": "Which hospitals are included in the policy's network?",
+      "expected_status": "partial",
+      "observed_status": "partial",
+      "status_match": true,
+      "classification_reason": "low_lexical_coverage",
+      "lexical_coverage": 0.25,
+      "matched_terms": [
+        "network"
+      ],
+      "missing_terms": [
+        "hospitals",
+        "included",
+        "s"
+      ],
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "3d4f36f3b4f193206efd",
+          "page": 2,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "0ab6aad6e8966c5964c1",
+          "page": 1,
+          "rrf_score": 0.03200204813108039
+        },
+        {
+          "chunk_id": "d8b9b08d025729b16d8a",
+          "page": 1,
+          "rrf_score": 0.031754032258064516
+        }
+      ]
+    },
+    {
+      "id": "EVD008",
+      "question": "What is the maternity coverage limit under this policy?",
+      "expected_status": "unsupported",
+      "observed_status": "unsupported",
+      "status_match": true,
+      "classification_reason": "no_question_term_overlap",
+      "lexical_coverage": 0.0,
+      "matched_terms": [],
+      "missing_terms": [
+        "maternity"
+      ],
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "0ab6aad6e8966c5964c1",
+          "page": 1,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "page": 2,
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "d8b9b08d025729b16d8a",
+          "page": 1,
+          "rrf_score": 0.031754032258064516
+        }
+      ]
+    },
+    {
+      "id": "EVD009",
+      "question": "What is the customer care phone number?",
+      "expected_status": "unsupported",
+      "observed_status": "unsupported",
+      "status_match": true,
+      "classification_reason": "no_question_term_overlap",
+      "lexical_coverage": 0.0,
+      "matched_terms": [],
+      "missing_terms": [
+        "customer",
+        "phone"
+      ],
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "d8b9b08d025729b16d8a",
+          "page": 1,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "0ab6aad6e8966c5964c1",
+          "page": 1,
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "page": 2,
+          "rrf_score": 0.03128054740957967
+        }
+      ]
+    },
+    {
+      "id": "EVD010",
+      "question": "What is the interest rate on a personal loan?",
+      "expected_status": "unsupported",
+      "observed_status": "unsupported",
+      "status_match": true,
+      "classification_reason": "no_question_term_overlap",
+      "lexical_coverage": 0.0,
+      "matched_terms": [],
+      "missing_terms": [
+        "interest",
+        "rate",
+        "personal",
+        "loan"
+      ],
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "0ab6aad6e8966c5964c1",
+          "page": 1,
+          "rrf_score": 0.032018442622950824
+        },
+        {
+          "chunk_id": "3d4f36f3b4f193206efd",
+          "page": 2,
+          "rrf_score": 0.03200204813108039
+        },
+        {
+          "chunk_id": "08c4bba8457d83a98a1d",
+          "page": 2,
+          "rrf_score": 0.031754032258064516
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Lexical overlap is not semantic entailment.",
+    "The runtime assessor does not independently identify missing policy information.",
+    "A supported classification does not prove that the retrieved evidence answers the question.",
+    "A paraphrased question may receive a low lexical coverage score despite relevant evidence.",
+    "Golden labels are manually curated evaluation targets.",
+    "This benchmark must not be interpreted as a calibrated confidence score."
+  ]
+}

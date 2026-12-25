@@ -1,0 +1,1053 @@
+{
+  "evaluation_type": "consolidated_rag_evaluation",
+  "total_questions": 6,
+  "evaluation_components": [
+    "retrieval",
+    "citation",
+    "groundedness"
+  ],
+  "evaluation_note": "Groundedness metrics are lexical evidence proxies. Citation metrics validate labels and metadata traceability. Mock generation does not independently validate LLM quality. Results are based on a small synthetic policy dataset.",
+  "metrics": {
+    "retrieval.recall_at_1": 1.0,
+    "retrieval.recall_at_3": 1.0,
+    "retrieval.recall_at_5": 1.0,
+    "retrieval.mrr": 1.0,
+    "retrieval.average_term_coverage": 1.0,
+    "retrieval.hit_rate_at_max_k": 1.0,
+    "citation.citation_validity_rate": 1,
+    "citation.citation_coverage_rate": 1,
+    "citation.citation_traceability_rate": 1,
+    "citation.average_term_support": 1.0,
+    "groundedness.average_groundedness_proxy": 1.0,
+    "groundedness.average_answer_term_coverage": 1.0,
+    "groundedness.average_cited_evidence_support": 1.0
+  },
+  "per_question": [
+    {
+      "id": "RAG001",
+      "question": "What is the waiting period for pre-existing diseases?",
+      "retrieval": {
+        "id": "RAG001",
+        "question": "What is the waiting period for pre-existing diseases?",
+        "expected_document": "sample_policy.pdf",
+        "expected_pages": [
+          1
+        ],
+        "retrieved": [
+          {
+            "rank": 1,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "b64db5acef2e2886962f",
+            "rrf_score": 0.03278688524590164,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "3d4f36f3b4f193206efd",
+            "rrf_score": 0.03225806451612903,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "08c4bba8457d83a98a1d",
+            "rrf_score": 0.03149801587301587,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "0ab6aad6e8966c5964c1",
+            "rrf_score": 0.03125763125763126,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "38e8a642e0f695cf0262",
+            "rrf_score": 0.031009615384615385,
+            "relevant": false
+          }
+        ],
+        "first_relevant_rank": 1,
+        "reciprocal_rank": 1.0,
+        "matched_terms": [
+          "36 months",
+          "continuous coverage"
+        ],
+        "missing_terms": [],
+        "term_coverage": 1.0
+      },
+      "citation": {
+        "id": "RAG001",
+        "question": "What is the waiting period for pre-existing diseases?",
+        "answer": "MOCK MODE — This is retrieved policy evidence, not an LLM-generated interpretation.\n\nUse the following source material to verify the answer:\n\n[SOURCE 1]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: b64db5acef2e2886962f\nContent:\nical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, including hernia, cataract, joint replacement, and benign prostate\nconditions.\n Pre-existing diseases: 36 months of continuous coverage, subject to applicable law and the policy definition.\n5. Exclusions\n Cosmetic or plastic surgery unless medically necessary following an accident, burn, or cancer treatment and accepted\nunder the policy.\n Rest cures, custodial care, or admission primarily for observation without active treatment.\n\n[SOURCE 2]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 3d4f36f3b4f193206efd\nContent:\nmary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of an illness or injury, consistent with\naccepted medical practice.\n Network hospital: A hospital contracted for cashless services under this fictional plan.\n Pre-existing disease: A condition falling within the definition and look-back rules of the applicable policy wording.\n10. General Conditions\n The policyholder must provide accurate information at proposal and renewal. Material non-disclosure may be reviewed\nunder applicable law and policy terms.\n All benefits are subject to the sum insured, sub-limits, waiting periods, exclusions, and claim documentation requirements.\n Real insurance policies may contain endorsements, regulatory requirements, definitions, and exceptions not represented in\nthis simplified sample.\nEnd of sample policy — fictional training material only.\n\n[SOURCE 3]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 08c4bba8457d83a98a1d\nContent:\n, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending status; it should not automatically be treated as a\nfinal denial.\n An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\n Any denial should identify the relevant policy clause and explain the facts supporting the decision. This is a sample\nworkflow rule only.\n8. Illustrative Claim Scenarios\n Scenario A: An insured is admitted for two nights for an eligible acute infection after the initial waiting period. The hospital\nprovides an itemized bill and discharge summary. Proceed to benefit and limit assessment.\n Scenario B: An insured seeks reimbursement for cataract surgery during the first 12 months of coverage. Review the\n24-month specified-condition waiting period.\n Scenario C: A reimbursement claim is submitted without a discharge summary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of\n\n[SOURCE 4]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: 0ab6aad6e8966c5964c1\nContent:\nible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 24 hours due to medical technology may be eligible, subject to\nmedical necessity and records.\n Pre-hospitalization: Eligible expenses are covered for 30 days before admission when related to the same covered\ncondition.\n Post-hospitalization: Eligible expenses are covered for 60 days after discharge when related to the same covered\ncondition.\n Emergency road ambulance: Covered up to INR 2,000 per hospitalization, subject to receipts and medical records.\n3. Limits and Sub-limits\n Room rent: Limited to 1% of the sum insured per day. Proportionate deductions may apply where the selected room\nexceeds the limit, subject to policy terms.\n ICU room charges: Limited to 2% of the sum insured per day.\n Cataract: Limited to INR 40,000 per eye per policy year, subject to the waiting period and medical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, in\n\n[SOURCE 5]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 38e8a642e0f695cf0262\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 2\n Non-medical consumables and personal comfort items unless expressly listed as covered.\n Treatment arising from professional hazardous sports unless specifically endorsed.\n Unproven or experimental treatment not accepted under applicable clinical standards or policy terms.\n6. Claim Submission Requirements\n Cashless claims: The network hospital must submit a pre-authorization request with diagnosis, proposed treatment, and\nestimated expenses. Approval is subject to review and is not a guarantee of final payment.\n Reimbursement claims: Submit a completed claim form, itemized hospital bills, payment receipts, discharge summary,\nprescriptions, diagnostic reports, and proof of identity.\n The insurer may request additional records reasonably required to assess the claim. Retain original documents until\nsettlement.\n7. Claim Review and Decision Rules\n A claim may be payable only when the insured is covered on the treatment date, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending sta",
+        "retrieved_sources": 5,
+        "citation_valid": true,
+        "citation_coverage": true,
+        "citation_traceable": true,
+        "cited_labels": [
+          "[SOURCE 1]",
+          "[SOURCE 2]",
+          "[SOURCE 3]",
+          "[SOURCE 4]",
+          "[SOURCE 5]"
+        ],
+        "invalid_labels": [],
+        "traceability": [
+          {
+            "label": "[SOURCE 1]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "b64db5acef2e2886962f"
+            }
+          },
+          {
+            "label": "[SOURCE 2]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "3d4f36f3b4f193206efd"
+            }
+          },
+          {
+            "label": "[SOURCE 3]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "08c4bba8457d83a98a1d"
+            }
+          },
+          {
+            "label": "[SOURCE 4]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "0ab6aad6e8966c5964c1"
+            }
+          },
+          {
+            "label": "[SOURCE 5]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "38e8a642e0f695cf0262"
+            }
+          }
+        ],
+        "expected_terms": [
+          "36 months",
+          "continuous coverage"
+        ],
+        "matched_terms": [
+          "36 months",
+          "continuous coverage"
+        ],
+        "unsupported_terms": [],
+        "term_support": 1.0
+      },
+      "groundedness": {
+        "id": "RAG001",
+        "question": "What is the waiting period for pre-existing diseases?",
+        "answer": "MOCK MODE — This is retrieved policy evidence, not an LLM-generated interpretation.\n\nUse the following source material to verify the answer:\n\n[SOURCE 1]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: b64db5acef2e2886962f\nContent:\nical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, including hernia, cataract, joint replacement, and benign prostate\nconditions.\n Pre-existing diseases: 36 months of continuous coverage, subject to applicable law and the policy definition.\n5. Exclusions\n Cosmetic or plastic surgery unless medically necessary following an accident, burn, or cancer treatment and accepted\nunder the policy.\n Rest cures, custodial care, or admission primarily for observation without active treatment.\n\n[SOURCE 2]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 3d4f36f3b4f193206efd\nContent:\nmary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of an illness or injury, consistent with\naccepted medical practice.\n Network hospital: A hospital contracted for cashless services under this fictional plan.\n Pre-existing disease: A condition falling within the definition and look-back rules of the applicable policy wording.\n10. General Conditions\n The policyholder must provide accurate information at proposal and renewal. Material non-disclosure may be reviewed\nunder applicable law and policy terms.\n All benefits are subject to the sum insured, sub-limits, waiting periods, exclusions, and claim documentation requirements.\n Real insurance policies may contain endorsements, regulatory requirements, definitions, and exceptions not represented in\nthis simplified sample.\nEnd of sample policy — fictional training material only.\n\n[SOURCE 3]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 08c4bba8457d83a98a1d\nContent:\n, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending status; it should not automatically be treated as a\nfinal denial.\n An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\n Any denial should identify the relevant policy clause and explain the facts supporting the decision. This is a sample\nworkflow rule only.\n8. Illustrative Claim Scenarios\n Scenario A: An insured is admitted for two nights for an eligible acute infection after the initial waiting period. The hospital\nprovides an itemized bill and discharge summary. Proceed to benefit and limit assessment.\n Scenario B: An insured seeks reimbursement for cataract surgery during the first 12 months of coverage. Review the\n24-month specified-condition waiting period.\n Scenario C: A reimbursement claim is submitted without a discharge summary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of\n\n[SOURCE 4]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: 0ab6aad6e8966c5964c1\nContent:\nible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 24 hours due to medical technology may be eligible, subject to\nmedical necessity and records.\n Pre-hospitalization: Eligible expenses are covered for 30 days before admission when related to the same covered\ncondition.\n Post-hospitalization: Eligible expenses are covered for 60 days after discharge when related to the same covered\ncondition.\n Emergency road ambulance: Covered up to INR 2,000 per hospitalization, subject to receipts and medical records.\n3. Limits and Sub-limits\n Room rent: Limited to 1% of the sum insured per day. Proportionate deductions may apply where the selected room\nexceeds the limit, subject to policy terms.\n ICU room charges: Limited to 2% of the sum insured per day.\n Cataract: Limited to INR 40,000 per eye per policy year, subject to the waiting period and medical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, in\n\n[SOURCE 5]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 38e8a642e0f695cf0262\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 2\n Non-medical consumables and personal comfort items unless expressly listed as covered.\n Treatment arising from professional hazardous sports unless specifically endorsed.\n Unproven or experimental treatment not accepted under applicable clinical standards or policy terms.\n6. Claim Submission Requirements\n Cashless claims: The network hospital must submit a pre-authorization request with diagnosis, proposed treatment, and\nestimated expenses. Approval is subject to review and is not a guarantee of final payment.\n Reimbursement claims: Submit a completed claim form, itemized hospital bills, payment receipts, discharge summary,\nprescriptions, diagnostic reports, and proof of identity.\n The insurer may request additional records reasonably required to assess the claim. Retain original documents until\nsettlement.\n7. Claim Review and Decision Rules\n A claim may be payable only when the insured is covered on the treatment date, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending sta",
+        "groundedness_proxy": 1.0,
+        "answer_term_coverage": 1.0,
+        "cited_evidence_support": 1.0,
+        "cited_source_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "expected_terms": [
+          "36 months",
+          "continuous coverage"
+        ],
+        "answer_terms_found": [
+          "36 months",
+          "continuous coverage"
+        ],
+        "supported_answer_terms": [
+          "36 months",
+          "continuous coverage"
+        ],
+        "unsupported_answer_terms": [],
+        "missing_answer_terms": []
+      }
+    },
+    {
+      "id": "RAG002",
+      "question": "What is the initial waiting period under the policy?",
+      "retrieval": {
+        "id": "RAG002",
+        "question": "What is the initial waiting period under the policy?",
+        "expected_document": "sample_policy.pdf",
+        "expected_pages": [
+          1
+        ],
+        "retrieved": [
+          {
+            "rank": 1,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "b64db5acef2e2886962f",
+            "rrf_score": 0.032266458495966696,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "0ab6aad6e8966c5964c1",
+            "rrf_score": 0.032266458495966696,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "08c4bba8457d83a98a1d",
+            "rrf_score": 0.03225806451612903,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "d8b9b08d025729b16d8a",
+            "rrf_score": 0.031009615384615385,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "3d4f36f3b4f193206efd",
+            "rrf_score": 0.031009615384615385,
+            "relevant": false
+          }
+        ],
+        "first_relevant_rank": 1,
+        "reciprocal_rank": 1.0,
+        "matched_terms": [
+          "30 days",
+          "accidents"
+        ],
+        "missing_terms": [],
+        "term_coverage": 1.0
+      },
+      "citation": {
+        "id": "RAG002",
+        "question": "What is the initial waiting period under the policy?",
+        "answer": "MOCK MODE — This is retrieved policy evidence, not an LLM-generated interpretation.\n\nUse the following source material to verify the answer:\n\n[SOURCE 1]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: b64db5acef2e2886962f\nContent:\nical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, including hernia, cataract, joint replacement, and benign prostate\nconditions.\n Pre-existing diseases: 36 months of continuous coverage, subject to applicable law and the policy definition.\n5. Exclusions\n Cosmetic or plastic surgery unless medically necessary following an accident, burn, or cancer treatment and accepted\nunder the policy.\n Rest cures, custodial care, or admission primarily for observation without active treatment.\n\n[SOURCE 2]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: 0ab6aad6e8966c5964c1\nContent:\nible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 24 hours due to medical technology may be eligible, subject to\nmedical necessity and records.\n Pre-hospitalization: Eligible expenses are covered for 30 days before admission when related to the same covered\ncondition.\n Post-hospitalization: Eligible expenses are covered for 60 days after discharge when related to the same covered\ncondition.\n Emergency road ambulance: Covered up to INR 2,000 per hospitalization, subject to receipts and medical records.\n3. Limits and Sub-limits\n Room rent: Limited to 1% of the sum insured per day. Proportionate deductions may apply where the selected room\nexceeds the limit, subject to policy terms.\n ICU room charges: Limited to 2% of the sum insured per day.\n Cataract: Limited to INR 40,000 per eye per policy year, subject to the waiting period and medical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, in\n\n[SOURCE 3]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 08c4bba8457d83a98a1d\nContent:\n, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending status; it should not automatically be treated as a\nfinal denial.\n An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\n Any denial should identify the relevant policy clause and explain the facts supporting the decision. This is a sample\nworkflow rule only.\n8. Illustrative Claim Scenarios\n Scenario A: An insured is admitted for two nights for an eligible acute infection after the initial waiting period. The hospital\nprovides an itemized bill and discharge summary. Proceed to benefit and limit assessment.\n Scenario B: An insured seeks reimbursement for cataract surgery during the first 12 months of coverage. Review the\n24-month specified-condition waiting period.\n Scenario C: A reimbursement claim is submitted without a discharge summary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of\n\n[SOURCE 4]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: d8b9b08d025729b16d8a\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 1\n SAMPLE HEALTH INSURANCE POLICY\n Synthetic training document for testing document ingestion and claims-rule extraction\nIMPORTANT TRAINING NOTICE\nThis document is fictional. It is not an insurance contract, does not represent an insurer, and must not be used to make real\ncoverage or payment decisions.\n1. Policy Overview\nThis sample describes a fictional individual health insurance plan. Benefits are subject to medical necessity, the policy\nperiod, limits, waiting periods, exclusions, and documentation requirements. All amounts and conditions are illustrative.\nPolicy field\nIllustrative value\nProduct name\nExample Secure Health Plan\nPolicy number\nDEMO-HI-2026-0001\nPolicyholder\nAlex Morgan (fictional)\nInsured persons\nPolicyholder and one dependent\nPolicy period\n01 January 2026 to 31 December 2026\nSum insured\nINR 500,000 (five lakh)\nGeographic scope\nIndia, subject to policy terms\n2. Covered Benefits\n Inpatient hospitalization: Eligible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 2\n\n[SOURCE 5]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 3d4f36f3b4f193206efd\nContent:\nmary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of an illness or injury, consistent with\naccepted medical practice.\n Network hospital: A hospital contracted for cashless services under this fictional plan.\n Pre-existing disease: A condition falling within the definition and look-back rules of the applicable policy wording.\n10. General Conditions\n The policyholder must provide accurate information at proposal and renewal. Material non-disclosure may be reviewed\nunder applicable law and policy terms.\n All benefits are subject to the sum insured, sub-limits, waiting periods, exclusions, and claim documentation requirements.\n Real insurance policies may contain endorsements, regulatory requirements, definitions, and exceptions not represented in\nthis simplified sample.\nEnd of sample policy — fictional training material only.",
+        "retrieved_sources": 5,
+        "citation_valid": true,
+        "citation_coverage": true,
+        "citation_traceable": true,
+        "cited_labels": [
+          "[SOURCE 1]",
+          "[SOURCE 2]",
+          "[SOURCE 3]",
+          "[SOURCE 4]",
+          "[SOURCE 5]"
+        ],
+        "invalid_labels": [],
+        "traceability": [
+          {
+            "label": "[SOURCE 1]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "b64db5acef2e2886962f"
+            }
+          },
+          {
+            "label": "[SOURCE 2]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "0ab6aad6e8966c5964c1"
+            }
+          },
+          {
+            "label": "[SOURCE 3]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "08c4bba8457d83a98a1d"
+            }
+          },
+          {
+            "label": "[SOURCE 4]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "d8b9b08d025729b16d8a"
+            }
+          },
+          {
+            "label": "[SOURCE 5]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "3d4f36f3b4f193206efd"
+            }
+          }
+        ],
+        "expected_terms": [
+          "30 days",
+          "accidents"
+        ],
+        "matched_terms": [
+          "30 days",
+          "accidents"
+        ],
+        "unsupported_terms": [],
+        "term_support": 1.0
+      },
+      "groundedness": {
+        "id": "RAG002",
+        "question": "What is the initial waiting period under the policy?",
+        "answer": "MOCK MODE — This is retrieved policy evidence, not an LLM-generated interpretation.\n\nUse the following source material to verify the answer:\n\n[SOURCE 1]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: b64db5acef2e2886962f\nContent:\nical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, including hernia, cataract, joint replacement, and benign prostate\nconditions.\n Pre-existing diseases: 36 months of continuous coverage, subject to applicable law and the policy definition.\n5. Exclusions\n Cosmetic or plastic surgery unless medically necessary following an accident, burn, or cancer treatment and accepted\nunder the policy.\n Rest cures, custodial care, or admission primarily for observation without active treatment.\n\n[SOURCE 2]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: 0ab6aad6e8966c5964c1\nContent:\nible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 24 hours due to medical technology may be eligible, subject to\nmedical necessity and records.\n Pre-hospitalization: Eligible expenses are covered for 30 days before admission when related to the same covered\ncondition.\n Post-hospitalization: Eligible expenses are covered for 60 days after discharge when related to the same covered\ncondition.\n Emergency road ambulance: Covered up to INR 2,000 per hospitalization, subject to receipts and medical records.\n3. Limits and Sub-limits\n Room rent: Limited to 1% of the sum insured per day. Proportionate deductions may apply where the selected room\nexceeds the limit, subject to policy terms.\n ICU room charges: Limited to 2% of the sum insured per day.\n Cataract: Limited to INR 40,000 per eye per policy year, subject to the waiting period and medical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, in\n\n[SOURCE 3]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 08c4bba8457d83a98a1d\nContent:\n, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending status; it should not automatically be treated as a\nfinal denial.\n An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\n Any denial should identify the relevant policy clause and explain the facts supporting the decision. This is a sample\nworkflow rule only.\n8. Illustrative Claim Scenarios\n Scenario A: An insured is admitted for two nights for an eligible acute infection after the initial waiting period. The hospital\nprovides an itemized bill and discharge summary. Proceed to benefit and limit assessment.\n Scenario B: An insured seeks reimbursement for cataract surgery during the first 12 months of coverage. Review the\n24-month specified-condition waiting period.\n Scenario C: A reimbursement claim is submitted without a discharge summary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of\n\n[SOURCE 4]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: d8b9b08d025729b16d8a\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 1\n SAMPLE HEALTH INSURANCE POLICY\n Synthetic training document for testing document ingestion and claims-rule extraction\nIMPORTANT TRAINING NOTICE\nThis document is fictional. It is not an insurance contract, does not represent an insurer, and must not be used to make real\ncoverage or payment decisions.\n1. Policy Overview\nThis sample describes a fictional individual health insurance plan. Benefits are subject to medical necessity, the policy\nperiod, limits, waiting periods, exclusions, and documentation requirements. All amounts and conditions are illustrative.\nPolicy field\nIllustrative value\nProduct name\nExample Secure Health Plan\nPolicy number\nDEMO-HI-2026-0001\nPolicyholder\nAlex Morgan (fictional)\nInsured persons\nPolicyholder and one dependent\nPolicy period\n01 January 2026 to 31 December 2026\nSum insured\nINR 500,000 (five lakh)\nGeographic scope\nIndia, subject to policy terms\n2. Covered Benefits\n Inpatient hospitalization: Eligible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 2\n\n[SOURCE 5]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 3d4f36f3b4f193206efd\nContent:\nmary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of an illness or injury, consistent with\naccepted medical practice.\n Network hospital: A hospital contracted for cashless services under this fictional plan.\n Pre-existing disease: A condition falling within the definition and look-back rules of the applicable policy wording.\n10. General Conditions\n The policyholder must provide accurate information at proposal and renewal. Material non-disclosure may be reviewed\nunder applicable law and policy terms.\n All benefits are subject to the sum insured, sub-limits, waiting periods, exclusions, and claim documentation requirements.\n Real insurance policies may contain endorsements, regulatory requirements, definitions, and exceptions not represented in\nthis simplified sample.\nEnd of sample policy — fictional training material only.",
+        "groundedness_proxy": 1.0,
+        "answer_term_coverage": 1.0,
+        "cited_evidence_support": 1.0,
+        "cited_source_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "expected_terms": [
+          "30 days",
+          "accidents"
+        ],
+        "answer_terms_found": [
+          "30 days",
+          "accidents"
+        ],
+        "supported_answer_terms": [
+          "30 days",
+          "accidents"
+        ],
+        "unsupported_answer_terms": [],
+        "missing_answer_terms": []
+      }
+    },
+    {
+      "id": "RAG003",
+      "question": "What is the waiting period for cataract surgery?",
+      "retrieval": {
+        "id": "RAG003",
+        "question": "What is the waiting period for cataract surgery?",
+        "expected_document": "sample_policy.pdf",
+        "expected_pages": [
+          1
+        ],
+        "retrieved": [
+          {
+            "rank": 1,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "0ab6aad6e8966c5964c1",
+            "rrf_score": 0.032266458495966696,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "b64db5acef2e2886962f",
+            "rrf_score": 0.032266458495966696,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "08c4bba8457d83a98a1d",
+            "rrf_score": 0.03225806451612903,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "38e8a642e0f695cf0262",
+            "rrf_score": 0.030776515151515152,
+            "relevant": false
+          },
+          {
+            "rank": 5,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "d8b9b08d025729b16d8a",
+            "rrf_score": 0.030776515151515152,
+            "relevant": true
+          }
+        ],
+        "first_relevant_rank": 1,
+        "reciprocal_rank": 1.0,
+        "matched_terms": [
+          "24 months",
+          "cataract"
+        ],
+        "missing_terms": [],
+        "term_coverage": 1.0
+      },
+      "citation": {
+        "id": "RAG003",
+        "question": "What is the waiting period for cataract surgery?",
+        "answer": "MOCK MODE — This is retrieved policy evidence, not an LLM-generated interpretation.\n\nUse the following source material to verify the answer:\n\n[SOURCE 1]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: 0ab6aad6e8966c5964c1\nContent:\nible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 24 hours due to medical technology may be eligible, subject to\nmedical necessity and records.\n Pre-hospitalization: Eligible expenses are covered for 30 days before admission when related to the same covered\ncondition.\n Post-hospitalization: Eligible expenses are covered for 60 days after discharge when related to the same covered\ncondition.\n Emergency road ambulance: Covered up to INR 2,000 per hospitalization, subject to receipts and medical records.\n3. Limits and Sub-limits\n Room rent: Limited to 1% of the sum insured per day. Proportionate deductions may apply where the selected room\nexceeds the limit, subject to policy terms.\n ICU room charges: Limited to 2% of the sum insured per day.\n Cataract: Limited to INR 40,000 per eye per policy year, subject to the waiting period and medical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, in\n\n[SOURCE 2]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: b64db5acef2e2886962f\nContent:\nical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, including hernia, cataract, joint replacement, and benign prostate\nconditions.\n Pre-existing diseases: 36 months of continuous coverage, subject to applicable law and the policy definition.\n5. Exclusions\n Cosmetic or plastic surgery unless medically necessary following an accident, burn, or cancer treatment and accepted\nunder the policy.\n Rest cures, custodial care, or admission primarily for observation without active treatment.\n\n[SOURCE 3]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 08c4bba8457d83a98a1d\nContent:\n, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending status; it should not automatically be treated as a\nfinal denial.\n An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\n Any denial should identify the relevant policy clause and explain the facts supporting the decision. This is a sample\nworkflow rule only.\n8. Illustrative Claim Scenarios\n Scenario A: An insured is admitted for two nights for an eligible acute infection after the initial waiting period. The hospital\nprovides an itemized bill and discharge summary. Proceed to benefit and limit assessment.\n Scenario B: An insured seeks reimbursement for cataract surgery during the first 12 months of coverage. Review the\n24-month specified-condition waiting period.\n Scenario C: A reimbursement claim is submitted without a discharge summary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of\n\n[SOURCE 4]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 38e8a642e0f695cf0262\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 2\n Non-medical consumables and personal comfort items unless expressly listed as covered.\n Treatment arising from professional hazardous sports unless specifically endorsed.\n Unproven or experimental treatment not accepted under applicable clinical standards or policy terms.\n6. Claim Submission Requirements\n Cashless claims: The network hospital must submit a pre-authorization request with diagnosis, proposed treatment, and\nestimated expenses. Approval is subject to review and is not a guarantee of final payment.\n Reimbursement claims: Submit a completed claim form, itemized hospital bills, payment receipts, discharge summary,\nprescriptions, diagnostic reports, and proof of identity.\n The insurer may request additional records reasonably required to assess the claim. Retain original documents until\nsettlement.\n7. Claim Review and Decision Rules\n A claim may be payable only when the insured is covered on the treatment date, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending sta\n\n[SOURCE 5]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: d8b9b08d025729b16d8a\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 1\n SAMPLE HEALTH INSURANCE POLICY\n Synthetic training document for testing document ingestion and claims-rule extraction\nIMPORTANT TRAINING NOTICE\nThis document is fictional. It is not an insurance contract, does not represent an insurer, and must not be used to make real\ncoverage or payment decisions.\n1. Policy Overview\nThis sample describes a fictional individual health insurance plan. Benefits are subject to medical necessity, the policy\nperiod, limits, waiting periods, exclusions, and documentation requirements. All amounts and conditions are illustrative.\nPolicy field\nIllustrative value\nProduct name\nExample Secure Health Plan\nPolicy number\nDEMO-HI-2026-0001\nPolicyholder\nAlex Morgan (fictional)\nInsured persons\nPolicyholder and one dependent\nPolicy period\n01 January 2026 to 31 December 2026\nSum insured\nINR 500,000 (five lakh)\nGeographic scope\nIndia, subject to policy terms\n2. Covered Benefits\n Inpatient hospitalization: Eligible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 2",
+        "retrieved_sources": 5,
+        "citation_valid": true,
+        "citation_coverage": true,
+        "citation_traceable": true,
+        "cited_labels": [
+          "[SOURCE 1]",
+          "[SOURCE 2]",
+          "[SOURCE 3]",
+          "[SOURCE 4]",
+          "[SOURCE 5]"
+        ],
+        "invalid_labels": [],
+        "traceability": [
+          {
+            "label": "[SOURCE 1]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "0ab6aad6e8966c5964c1"
+            }
+          },
+          {
+            "label": "[SOURCE 2]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "b64db5acef2e2886962f"
+            }
+          },
+          {
+            "label": "[SOURCE 3]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "08c4bba8457d83a98a1d"
+            }
+          },
+          {
+            "label": "[SOURCE 4]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "38e8a642e0f695cf0262"
+            }
+          },
+          {
+            "label": "[SOURCE 5]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "d8b9b08d025729b16d8a"
+            }
+          }
+        ],
+        "expected_terms": [
+          "24 months",
+          "cataract"
+        ],
+        "matched_terms": [
+          "24 months",
+          "cataract"
+        ],
+        "unsupported_terms": [],
+        "term_support": 1.0
+      },
+      "groundedness": {
+        "id": "RAG003",
+        "question": "What is the waiting period for cataract surgery?",
+        "answer": "MOCK MODE — This is retrieved policy evidence, not an LLM-generated interpretation.\n\nUse the following source material to verify the answer:\n\n[SOURCE 1]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: 0ab6aad6e8966c5964c1\nContent:\nible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 24 hours due to medical technology may be eligible, subject to\nmedical necessity and records.\n Pre-hospitalization: Eligible expenses are covered for 30 days before admission when related to the same covered\ncondition.\n Post-hospitalization: Eligible expenses are covered for 60 days after discharge when related to the same covered\ncondition.\n Emergency road ambulance: Covered up to INR 2,000 per hospitalization, subject to receipts and medical records.\n3. Limits and Sub-limits\n Room rent: Limited to 1% of the sum insured per day. Proportionate deductions may apply where the selected room\nexceeds the limit, subject to policy terms.\n ICU room charges: Limited to 2% of the sum insured per day.\n Cataract: Limited to INR 40,000 per eye per policy year, subject to the waiting period and medical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, in\n\n[SOURCE 2]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: b64db5acef2e2886962f\nContent:\nical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, including hernia, cataract, joint replacement, and benign prostate\nconditions.\n Pre-existing diseases: 36 months of continuous coverage, subject to applicable law and the policy definition.\n5. Exclusions\n Cosmetic or plastic surgery unless medically necessary following an accident, burn, or cancer treatment and accepted\nunder the policy.\n Rest cures, custodial care, or admission primarily for observation without active treatment.\n\n[SOURCE 3]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 08c4bba8457d83a98a1d\nContent:\n, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending status; it should not automatically be treated as a\nfinal denial.\n An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\n Any denial should identify the relevant policy clause and explain the facts supporting the decision. This is a sample\nworkflow rule only.\n8. Illustrative Claim Scenarios\n Scenario A: An insured is admitted for two nights for an eligible acute infection after the initial waiting period. The hospital\nprovides an itemized bill and discharge summary. Proceed to benefit and limit assessment.\n Scenario B: An insured seeks reimbursement for cataract surgery during the first 12 months of coverage. Review the\n24-month specified-condition waiting period.\n Scenario C: A reimbursement claim is submitted without a discharge summary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of\n\n[SOURCE 4]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 38e8a642e0f695cf0262\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 2\n Non-medical consumables and personal comfort items unless expressly listed as covered.\n Treatment arising from professional hazardous sports unless specifically endorsed.\n Unproven or experimental treatment not accepted under applicable clinical standards or policy terms.\n6. Claim Submission Requirements\n Cashless claims: The network hospital must submit a pre-authorization request with diagnosis, proposed treatment, and\nestimated expenses. Approval is subject to review and is not a guarantee of final payment.\n Reimbursement claims: Submit a completed claim form, itemized hospital bills, payment receipts, discharge summary,\nprescriptions, diagnostic reports, and proof of identity.\n The insurer may request additional records reasonably required to assess the claim. Retain original documents until\nsettlement.\n7. Claim Review and Decision Rules\n A claim may be payable only when the insured is covered on the treatment date, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending sta\n\n[SOURCE 5]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: d8b9b08d025729b16d8a\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 1\n SAMPLE HEALTH INSURANCE POLICY\n Synthetic training document for testing document ingestion and claims-rule extraction\nIMPORTANT TRAINING NOTICE\nThis document is fictional. It is not an insurance contract, does not represent an insurer, and must not be used to make real\ncoverage or payment decisions.\n1. Policy Overview\nThis sample describes a fictional individual health insurance plan. Benefits are subject to medical necessity, the policy\nperiod, limits, waiting periods, exclusions, and documentation requirements. All amounts and conditions are illustrative.\nPolicy field\nIllustrative value\nProduct name\nExample Secure Health Plan\nPolicy number\nDEMO-HI-2026-0001\nPolicyholder\nAlex Morgan (fictional)\nInsured persons\nPolicyholder and one dependent\nPolicy period\n01 January 2026 to 31 December 2026\nSum insured\nINR 500,000 (five lakh)\nGeographic scope\nIndia, subject to policy terms\n2. Covered Benefits\n Inpatient hospitalization: Eligible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 2",
+        "groundedness_proxy": 1.0,
+        "answer_term_coverage": 1.0,
+        "cited_evidence_support": 1.0,
+        "cited_source_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "expected_terms": [
+          "24 months",
+          "cataract"
+        ],
+        "answer_terms_found": [
+          "24 months",
+          "cataract"
+        ],
+        "supported_answer_terms": [
+          "24 months",
+          "cataract"
+        ],
+        "unsupported_answer_terms": [],
+        "missing_answer_terms": []
+      }
+    },
+    {
+      "id": "RAG004",
+      "question": "What should happen if a reimbursement claim is missing a discharge summary?",
+      "retrieval": {
+        "id": "RAG004",
+        "question": "What should happen if a reimbursement claim is missing a discharge summary?",
+        "expected_document": "sample_policy.pdf",
+        "expected_pages": [
+          2
+        ],
+        "retrieved": [
+          {
+            "rank": 1,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "08c4bba8457d83a98a1d",
+            "rrf_score": 0.03278688524590164,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "38e8a642e0f695cf0262",
+            "rrf_score": 0.03225806451612903,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "d8b9b08d025729b16d8a",
+            "rrf_score": 0.03149801587301587,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "3d4f36f3b4f193206efd",
+            "rrf_score": 0.03149801587301587,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "0ab6aad6e8966c5964c1",
+            "rrf_score": 0.015384615384615385,
+            "relevant": false
+          }
+        ],
+        "first_relevant_rank": 1,
+        "reciprocal_rank": 1.0,
+        "matched_terms": [
+          "missing document",
+          "request",
+          "pending"
+        ],
+        "missing_terms": [],
+        "term_coverage": 1.0
+      },
+      "citation": {
+        "id": "RAG004",
+        "question": "What should happen if a reimbursement claim is missing a discharge summary?",
+        "answer": "MOCK MODE — This is retrieved policy evidence, not an LLM-generated interpretation.\n\nUse the following source material to verify the answer:\n\n[SOURCE 1]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 08c4bba8457d83a98a1d\nContent:\n, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending status; it should not automatically be treated as a\nfinal denial.\n An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\n Any denial should identify the relevant policy clause and explain the facts supporting the decision. This is a sample\nworkflow rule only.\n8. Illustrative Claim Scenarios\n Scenario A: An insured is admitted for two nights for an eligible acute infection after the initial waiting period. The hospital\nprovides an itemized bill and discharge summary. Proceed to benefit and limit assessment.\n Scenario B: An insured seeks reimbursement for cataract surgery during the first 12 months of coverage. Review the\n24-month specified-condition waiting period.\n Scenario C: A reimbursement claim is submitted without a discharge summary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of\n\n[SOURCE 2]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 38e8a642e0f695cf0262\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 2\n Non-medical consumables and personal comfort items unless expressly listed as covered.\n Treatment arising from professional hazardous sports unless specifically endorsed.\n Unproven or experimental treatment not accepted under applicable clinical standards or policy terms.\n6. Claim Submission Requirements\n Cashless claims: The network hospital must submit a pre-authorization request with diagnosis, proposed treatment, and\nestimated expenses. Approval is subject to review and is not a guarantee of final payment.\n Reimbursement claims: Submit a completed claim form, itemized hospital bills, payment receipts, discharge summary,\nprescriptions, diagnostic reports, and proof of identity.\n The insurer may request additional records reasonably required to assess the claim. Retain original documents until\nsettlement.\n7. Claim Review and Decision Rules\n A claim may be payable only when the insured is covered on the treatment date, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending sta\n\n[SOURCE 3]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: d8b9b08d025729b16d8a\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 1\n SAMPLE HEALTH INSURANCE POLICY\n Synthetic training document for testing document ingestion and claims-rule extraction\nIMPORTANT TRAINING NOTICE\nThis document is fictional. It is not an insurance contract, does not represent an insurer, and must not be used to make real\ncoverage or payment decisions.\n1. Policy Overview\nThis sample describes a fictional individual health insurance plan. Benefits are subject to medical necessity, the policy\nperiod, limits, waiting periods, exclusions, and documentation requirements. All amounts and conditions are illustrative.\nPolicy field\nIllustrative value\nProduct name\nExample Secure Health Plan\nPolicy number\nDEMO-HI-2026-0001\nPolicyholder\nAlex Morgan (fictional)\nInsured persons\nPolicyholder and one dependent\nPolicy period\n01 January 2026 to 31 December 2026\nSum insured\nINR 500,000 (five lakh)\nGeographic scope\nIndia, subject to policy terms\n2. Covered Benefits\n Inpatient hospitalization: Eligible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 2\n\n[SOURCE 4]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 3d4f36f3b4f193206efd\nContent:\nmary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of an illness or injury, consistent with\naccepted medical practice.\n Network hospital: A hospital contracted for cashless services under this fictional plan.\n Pre-existing disease: A condition falling within the definition and look-back rules of the applicable policy wording.\n10. General Conditions\n The policyholder must provide accurate information at proposal and renewal. Material non-disclosure may be reviewed\nunder applicable law and policy terms.\n All benefits are subject to the sum insured, sub-limits, waiting periods, exclusions, and claim documentation requirements.\n Real insurance policies may contain endorsements, regulatory requirements, definitions, and exceptions not represented in\nthis simplified sample.\nEnd of sample policy — fictional training material only.\n\n[SOURCE 5]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: 0ab6aad6e8966c5964c1\nContent:\nible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 24 hours due to medical technology may be eligible, subject to\nmedical necessity and records.\n Pre-hospitalization: Eligible expenses are covered for 30 days before admission when related to the same covered\ncondition.\n Post-hospitalization: Eligible expenses are covered for 60 days after discharge when related to the same covered\ncondition.\n Emergency road ambulance: Covered up to INR 2,000 per hospitalization, subject to receipts and medical records.\n3. Limits and Sub-limits\n Room rent: Limited to 1% of the sum insured per day. Proportionate deductions may apply where the selected room\nexceeds the limit, subject to policy terms.\n ICU room charges: Limited to 2% of the sum insured per day.\n Cataract: Limited to INR 40,000 per eye per policy year, subject to the waiting period and medical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, in",
+        "retrieved_sources": 5,
+        "citation_valid": true,
+        "citation_coverage": true,
+        "citation_traceable": true,
+        "cited_labels": [
+          "[SOURCE 1]",
+          "[SOURCE 2]",
+          "[SOURCE 3]",
+          "[SOURCE 4]",
+          "[SOURCE 5]"
+        ],
+        "invalid_labels": [],
+        "traceability": [
+          {
+            "label": "[SOURCE 1]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "08c4bba8457d83a98a1d"
+            }
+          },
+          {
+            "label": "[SOURCE 2]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "38e8a642e0f695cf0262"
+            }
+          },
+          {
+            "label": "[SOURCE 3]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "d8b9b08d025729b16d8a"
+            }
+          },
+          {
+            "label": "[SOURCE 4]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "3d4f36f3b4f193206efd"
+            }
+          },
+          {
+            "label": "[SOURCE 5]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "0ab6aad6e8966c5964c1"
+            }
+          }
+        ],
+        "expected_terms": [
+          "missing document",
+          "request",
+          "pending"
+        ],
+        "matched_terms": [
+          "missing document",
+          "request",
+          "pending"
+        ],
+        "unsupported_terms": [],
+        "term_support": 1.0
+      },
+      "groundedness": {
+        "id": "RAG004",
+        "question": "What should happen if a reimbursement claim is missing a discharge summary?",
+        "answer": "MOCK MODE — This is retrieved policy evidence, not an LLM-generated interpretation.\n\nUse the following source material to verify the answer:\n\n[SOURCE 1]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 08c4bba8457d83a98a1d\nContent:\n, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending status; it should not automatically be treated as a\nfinal denial.\n An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\n Any denial should identify the relevant policy clause and explain the facts supporting the decision. This is a sample\nworkflow rule only.\n8. Illustrative Claim Scenarios\n Scenario A: An insured is admitted for two nights for an eligible acute infection after the initial waiting period. The hospital\nprovides an itemized bill and discharge summary. Proceed to benefit and limit assessment.\n Scenario B: An insured seeks reimbursement for cataract surgery during the first 12 months of coverage. Review the\n24-month specified-condition waiting period.\n Scenario C: A reimbursement claim is submitted without a discharge summary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of\n\n[SOURCE 2]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 38e8a642e0f695cf0262\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 2\n Non-medical consumables and personal comfort items unless expressly listed as covered.\n Treatment arising from professional hazardous sports unless specifically endorsed.\n Unproven or experimental treatment not accepted under applicable clinical standards or policy terms.\n6. Claim Submission Requirements\n Cashless claims: The network hospital must submit a pre-authorization request with diagnosis, proposed treatment, and\nestimated expenses. Approval is subject to review and is not a guarantee of final payment.\n Reimbursement claims: Submit a completed claim form, itemized hospital bills, payment receipts, discharge summary,\nprescriptions, diagnostic reports, and proof of identity.\n The insurer may request additional records reasonably required to assess the claim. Retain original documents until\nsettlement.\n7. Claim Review and Decision Rules\n A claim may be payable only when the insured is covered on the treatment date, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending sta\n\n[SOURCE 3]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: d8b9b08d025729b16d8a\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 1\n SAMPLE HEALTH INSURANCE POLICY\n Synthetic training document for testing document ingestion and claims-rule extraction\nIMPORTANT TRAINING NOTICE\nThis document is fictional. It is not an insurance contract, does not represent an insurer, and must not be used to make real\ncoverage or payment decisions.\n1. Policy Overview\nThis sample describes a fictional individual health insurance plan. Benefits are subject to medical necessity, the policy\nperiod, limits, waiting periods, exclusions, and documentation requirements. All amounts and conditions are illustrative.\nPolicy field\nIllustrative value\nProduct name\nExample Secure Health Plan\nPolicy number\nDEMO-HI-2026-0001\nPolicyholder\nAlex Morgan (fictional)\nInsured persons\nPolicyholder and one dependent\nPolicy period\n01 January 2026 to 31 December 2026\nSum insured\nINR 500,000 (five lakh)\nGeographic scope\nIndia, subject to policy terms\n2. Covered Benefits\n Inpatient hospitalization: Eligible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 2\n\n[SOURCE 4]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 3d4f36f3b4f193206efd\nContent:\nmary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of an illness or injury, consistent with\naccepted medical practice.\n Network hospital: A hospital contracted for cashless services under this fictional plan.\n Pre-existing disease: A condition falling within the definition and look-back rules of the applicable policy wording.\n10. General Conditions\n The policyholder must provide accurate information at proposal and renewal. Material non-disclosure may be reviewed\nunder applicable law and policy terms.\n All benefits are subject to the sum insured, sub-limits, waiting periods, exclusions, and claim documentation requirements.\n Real insurance policies may contain endorsements, regulatory requirements, definitions, and exceptions not represented in\nthis simplified sample.\nEnd of sample policy — fictional training material only.\n\n[SOURCE 5]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: 0ab6aad6e8966c5964c1\nContent:\nible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 24 hours due to medical technology may be eligible, subject to\nmedical necessity and records.\n Pre-hospitalization: Eligible expenses are covered for 30 days before admission when related to the same covered\ncondition.\n Post-hospitalization: Eligible expenses are covered for 60 days after discharge when related to the same covered\ncondition.\n Emergency road ambulance: Covered up to INR 2,000 per hospitalization, subject to receipts and medical records.\n3. Limits and Sub-limits\n Room rent: Limited to 1% of the sum insured per day. Proportionate deductions may apply where the selected room\nexceeds the limit, subject to policy terms.\n ICU room charges: Limited to 2% of the sum insured per day.\n Cataract: Limited to INR 40,000 per eye per policy year, subject to the waiting period and medical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, in",
+        "groundedness_proxy": 1.0,
+        "answer_term_coverage": 1.0,
+        "cited_evidence_support": 1.0,
+        "cited_source_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "expected_terms": [
+          "missing document",
+          "request",
+          "pending"
+        ],
+        "answer_terms_found": [
+          "missing document",
+          "request",
+          "pending"
+        ],
+        "supported_answer_terms": [
+          "missing document",
+          "request",
+          "pending"
+        ],
+        "unsupported_answer_terms": [],
+        "missing_answer_terms": []
+      }
+    },
+    {
+      "id": "RAG005",
+      "question": "How should an expense exceeding a policy sub-limit be handled?",
+      "retrieval": {
+        "id": "RAG005",
+        "question": "How should an expense exceeding a policy sub-limit be handled?",
+        "expected_document": "sample_policy.pdf",
+        "expected_pages": [
+          2
+        ],
+        "retrieved": [
+          {
+            "rank": 1,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "08c4bba8457d83a98a1d",
+            "rrf_score": 0.03278688524590164,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "0ab6aad6e8966c5964c1",
+            "rrf_score": 0.031754032258064516,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "3d4f36f3b4f193206efd",
+            "rrf_score": 0.03149801587301587,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "38e8a642e0f695cf0262",
+            "rrf_score": 0.03128054740957967,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "d8b9b08d025729b16d8a",
+            "rrf_score": 0.03125763125763126,
+            "relevant": false
+          }
+        ],
+        "first_relevant_rank": 1,
+        "reciprocal_rank": 1.0,
+        "matched_terms": [
+          "sub-limit",
+          "applicable limit"
+        ],
+        "missing_terms": [],
+        "term_coverage": 1.0
+      },
+      "citation": {
+        "id": "RAG005",
+        "question": "How should an expense exceeding a policy sub-limit be handled?",
+        "answer": "MOCK MODE — This is retrieved policy evidence, not an LLM-generated interpretation.\n\nUse the following source material to verify the answer:\n\n[SOURCE 1]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 08c4bba8457d83a98a1d\nContent:\n, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending status; it should not automatically be treated as a\nfinal denial.\n An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\n Any denial should identify the relevant policy clause and explain the facts supporting the decision. This is a sample\nworkflow rule only.\n8. Illustrative Claim Scenarios\n Scenario A: An insured is admitted for two nights for an eligible acute infection after the initial waiting period. The hospital\nprovides an itemized bill and discharge summary. Proceed to benefit and limit assessment.\n Scenario B: An insured seeks reimbursement for cataract surgery during the first 12 months of coverage. Review the\n24-month specified-condition waiting period.\n Scenario C: A reimbursement claim is submitted without a discharge summary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of\n\n[SOURCE 2]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: 0ab6aad6e8966c5964c1\nContent:\nible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 24 hours due to medical technology may be eligible, subject to\nmedical necessity and records.\n Pre-hospitalization: Eligible expenses are covered for 30 days before admission when related to the same covered\ncondition.\n Post-hospitalization: Eligible expenses are covered for 60 days after discharge when related to the same covered\ncondition.\n Emergency road ambulance: Covered up to INR 2,000 per hospitalization, subject to receipts and medical records.\n3. Limits and Sub-limits\n Room rent: Limited to 1% of the sum insured per day. Proportionate deductions may apply where the selected room\nexceeds the limit, subject to policy terms.\n ICU room charges: Limited to 2% of the sum insured per day.\n Cataract: Limited to INR 40,000 per eye per policy year, subject to the waiting period and medical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, in\n\n[SOURCE 3]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 3d4f36f3b4f193206efd\nContent:\nmary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of an illness or injury, consistent with\naccepted medical practice.\n Network hospital: A hospital contracted for cashless services under this fictional plan.\n Pre-existing disease: A condition falling within the definition and look-back rules of the applicable policy wording.\n10. General Conditions\n The policyholder must provide accurate information at proposal and renewal. Material non-disclosure may be reviewed\nunder applicable law and policy terms.\n All benefits are subject to the sum insured, sub-limits, waiting periods, exclusions, and claim documentation requirements.\n Real insurance policies may contain endorsements, regulatory requirements, definitions, and exceptions not represented in\nthis simplified sample.\nEnd of sample policy — fictional training material only.\n\n[SOURCE 4]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 38e8a642e0f695cf0262\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 2\n Non-medical consumables and personal comfort items unless expressly listed as covered.\n Treatment arising from professional hazardous sports unless specifically endorsed.\n Unproven or experimental treatment not accepted under applicable clinical standards or policy terms.\n6. Claim Submission Requirements\n Cashless claims: The network hospital must submit a pre-authorization request with diagnosis, proposed treatment, and\nestimated expenses. Approval is subject to review and is not a guarantee of final payment.\n Reimbursement claims: Submit a completed claim form, itemized hospital bills, payment receipts, discharge summary,\nprescriptions, diagnostic reports, and proof of identity.\n The insurer may request additional records reasonably required to assess the claim. Retain original documents until\nsettlement.\n7. Claim Review and Decision Rules\n A claim may be payable only when the insured is covered on the treatment date, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending sta\n\n[SOURCE 5]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: d8b9b08d025729b16d8a\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 1\n SAMPLE HEALTH INSURANCE POLICY\n Synthetic training document for testing document ingestion and claims-rule extraction\nIMPORTANT TRAINING NOTICE\nThis document is fictional. It is not an insurance contract, does not represent an insurer, and must not be used to make real\ncoverage or payment decisions.\n1. Policy Overview\nThis sample describes a fictional individual health insurance plan. Benefits are subject to medical necessity, the policy\nperiod, limits, waiting periods, exclusions, and documentation requirements. All amounts and conditions are illustrative.\nPolicy field\nIllustrative value\nProduct name\nExample Secure Health Plan\nPolicy number\nDEMO-HI-2026-0001\nPolicyholder\nAlex Morgan (fictional)\nInsured persons\nPolicyholder and one dependent\nPolicy period\n01 January 2026 to 31 December 2026\nSum insured\nINR 500,000 (five lakh)\nGeographic scope\nIndia, subject to policy terms\n2. Covered Benefits\n Inpatient hospitalization: Eligible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 2",
+        "retrieved_sources": 5,
+        "citation_valid": true,
+        "citation_coverage": true,
+        "citation_traceable": true,
+        "cited_labels": [
+          "[SOURCE 1]",
+          "[SOURCE 2]",
+          "[SOURCE 3]",
+          "[SOURCE 4]",
+          "[SOURCE 5]"
+        ],
+        "invalid_labels": [],
+        "traceability": [
+          {
+            "label": "[SOURCE 1]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "08c4bba8457d83a98a1d"
+            }
+          },
+          {
+            "label": "[SOURCE 2]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "0ab6aad6e8966c5964c1"
+            }
+          },
+          {
+            "label": "[SOURCE 3]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "3d4f36f3b4f193206efd"
+            }
+          },
+          {
+            "label": "[SOURCE 4]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "38e8a642e0f695cf0262"
+            }
+          },
+          {
+            "label": "[SOURCE 5]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "d8b9b08d025729b16d8a"
+            }
+          }
+        ],
+        "expected_terms": [
+          "sub-limit",
+          "applicable limit"
+        ],
+        "matched_terms": [
+          "sub-limit",
+          "applicable limit"
+        ],
+        "unsupported_terms": [],
+        "term_support": 1.0
+      },
+      "groundedness": {
+        "id": "RAG005",
+        "question": "How should an expense exceeding a policy sub-limit be handled?",
+        "answer": "MOCK MODE — This is retrieved policy evidence, not an LLM-generated interpretation.\n\nUse the following source material to verify the answer:\n\n[SOURCE 1]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 08c4bba8457d83a98a1d\nContent:\n, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending status; it should not automatically be treated as a\nfinal denial.\n An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\n Any denial should identify the relevant policy clause and explain the facts supporting the decision. This is a sample\nworkflow rule only.\n8. Illustrative Claim Scenarios\n Scenario A: An insured is admitted for two nights for an eligible acute infection after the initial waiting period. The hospital\nprovides an itemized bill and discharge summary. Proceed to benefit and limit assessment.\n Scenario B: An insured seeks reimbursement for cataract surgery during the first 12 months of coverage. Review the\n24-month specified-condition waiting period.\n Scenario C: A reimbursement claim is submitted without a discharge summary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of\n\n[SOURCE 2]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: 0ab6aad6e8966c5964c1\nContent:\nible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 24 hours due to medical technology may be eligible, subject to\nmedical necessity and records.\n Pre-hospitalization: Eligible expenses are covered for 30 days before admission when related to the same covered\ncondition.\n Post-hospitalization: Eligible expenses are covered for 60 days after discharge when related to the same covered\ncondition.\n Emergency road ambulance: Covered up to INR 2,000 per hospitalization, subject to receipts and medical records.\n3. Limits and Sub-limits\n Room rent: Limited to 1% of the sum insured per day. Proportionate deductions may apply where the selected room\nexceeds the limit, subject to policy terms.\n ICU room charges: Limited to 2% of the sum insured per day.\n Cataract: Limited to INR 40,000 per eye per policy year, subject to the waiting period and medical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, in\n\n[SOURCE 3]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 3d4f36f3b4f193206efd\nContent:\nmary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of an illness or injury, consistent with\naccepted medical practice.\n Network hospital: A hospital contracted for cashless services under this fictional plan.\n Pre-existing disease: A condition falling within the definition and look-back rules of the applicable policy wording.\n10. General Conditions\n The policyholder must provide accurate information at proposal and renewal. Material non-disclosure may be reviewed\nunder applicable law and policy terms.\n All benefits are subject to the sum insured, sub-limits, waiting periods, exclusions, and claim documentation requirements.\n Real insurance policies may contain endorsements, regulatory requirements, definitions, and exceptions not represented in\nthis simplified sample.\nEnd of sample policy — fictional training material only.\n\n[SOURCE 4]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 38e8a642e0f695cf0262\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 2\n Non-medical consumables and personal comfort items unless expressly listed as covered.\n Treatment arising from professional hazardous sports unless specifically endorsed.\n Unproven or experimental treatment not accepted under applicable clinical standards or policy terms.\n6. Claim Submission Requirements\n Cashless claims: The network hospital must submit a pre-authorization request with diagnosis, proposed treatment, and\nestimated expenses. Approval is subject to review and is not a guarantee of final payment.\n Reimbursement claims: Submit a completed claim form, itemized hospital bills, payment receipts, discharge summary,\nprescriptions, diagnostic reports, and proof of identity.\n The insurer may request additional records reasonably required to assess the claim. Retain original documents until\nsettlement.\n7. Claim Review and Decision Rules\n A claim may be payable only when the insured is covered on the treatment date, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending sta\n\n[SOURCE 5]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: d8b9b08d025729b16d8a\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 1\n SAMPLE HEALTH INSURANCE POLICY\n Synthetic training document for testing document ingestion and claims-rule extraction\nIMPORTANT TRAINING NOTICE\nThis document is fictional. It is not an insurance contract, does not represent an insurer, and must not be used to make real\ncoverage or payment decisions.\n1. Policy Overview\nThis sample describes a fictional individual health insurance plan. Benefits are subject to medical necessity, the policy\nperiod, limits, waiting periods, exclusions, and documentation requirements. All amounts and conditions are illustrative.\nPolicy field\nIllustrative value\nProduct name\nExample Secure Health Plan\nPolicy number\nDEMO-HI-2026-0001\nPolicyholder\nAlex Morgan (fictional)\nInsured persons\nPolicyholder and one dependent\nPolicy period\n01 January 2026 to 31 December 2026\nSum insured\nINR 500,000 (five lakh)\nGeographic scope\nIndia, subject to policy terms\n2. Covered Benefits\n Inpatient hospitalization: Eligible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 2",
+        "groundedness_proxy": 1.0,
+        "answer_term_coverage": 1.0,
+        "cited_evidence_support": 1.0,
+        "cited_source_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "expected_terms": [
+          "sub-limit",
+          "applicable limit"
+        ],
+        "answer_terms_found": [
+          "sub-limit",
+          "applicable limit"
+        ],
+        "supported_answer_terms": [
+          "sub-limit",
+          "applicable limit"
+        ],
+        "unsupported_answer_terms": [],
+        "missing_answer_terms": []
+      }
+    },
+    {
+      "id": "RAG006",
+      "question": "What should a denial decision explain?",
+      "retrieval": {
+        "id": "RAG006",
+        "question": "What should a denial decision explain?",
+        "expected_document": "sample_policy.pdf",
+        "expected_pages": [
+          2
+        ],
+        "retrieved": [
+          {
+            "rank": 1,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "08c4bba8457d83a98a1d",
+            "rrf_score": 0.03278688524590164,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "38e8a642e0f695cf0262",
+            "rrf_score": 0.03225806451612903,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "filename": "sample_policy.pdf",
+            "page": 2,
+            "chunk_id": "3d4f36f3b4f193206efd",
+            "rrf_score": 0.031746031746031744,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "d8b9b08d025729b16d8a",
+            "rrf_score": 0.031009615384615385,
+            "relevant": false
+          },
+          {
+            "rank": 5,
+            "filename": "sample_policy.pdf",
+            "page": 1,
+            "chunk_id": "b64db5acef2e2886962f",
+            "rrf_score": 0.015625,
+            "relevant": false
+          }
+        ],
+        "first_relevant_rank": 1,
+        "reciprocal_rank": 1.0,
+        "matched_terms": [
+          "policy clause",
+          "facts"
+        ],
+        "missing_terms": [],
+        "term_coverage": 1.0
+      },
+      "citation": {
+        "id": "RAG006",
+        "question": "What should a denial decision explain?",
+        "answer": "MOCK MODE — This is retrieved policy evidence, not an LLM-generated interpretation.\n\nUse the following source material to verify the answer:\n\n[SOURCE 1]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 08c4bba8457d83a98a1d\nContent:\n, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending status; it should not automatically be treated as a\nfinal denial.\n An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\n Any denial should identify the relevant policy clause and explain the facts supporting the decision. This is a sample\nworkflow rule only.\n8. Illustrative Claim Scenarios\n Scenario A: An insured is admitted for two nights for an eligible acute infection after the initial waiting period. The hospital\nprovides an itemized bill and discharge summary. Proceed to benefit and limit assessment.\n Scenario B: An insured seeks reimbursement for cataract surgery during the first 12 months of coverage. Review the\n24-month specified-condition waiting period.\n Scenario C: A reimbursement claim is submitted without a discharge summary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of\n\n[SOURCE 2]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 38e8a642e0f695cf0262\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 2\n Non-medical consumables and personal comfort items unless expressly listed as covered.\n Treatment arising from professional hazardous sports unless specifically endorsed.\n Unproven or experimental treatment not accepted under applicable clinical standards or policy terms.\n6. Claim Submission Requirements\n Cashless claims: The network hospital must submit a pre-authorization request with diagnosis, proposed treatment, and\nestimated expenses. Approval is subject to review and is not a guarantee of final payment.\n Reimbursement claims: Submit a completed claim form, itemized hospital bills, payment receipts, discharge summary,\nprescriptions, diagnostic reports, and proof of identity.\n The insurer may request additional records reasonably required to assess the claim. Retain original documents until\nsettlement.\n7. Claim Review and Decision Rules\n A claim may be payable only when the insured is covered on the treatment date, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending sta\n\n[SOURCE 3]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 3d4f36f3b4f193206efd\nContent:\nmary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of an illness or injury, consistent with\naccepted medical practice.\n Network hospital: A hospital contracted for cashless services under this fictional plan.\n Pre-existing disease: A condition falling within the definition and look-back rules of the applicable policy wording.\n10. General Conditions\n The policyholder must provide accurate information at proposal and renewal. Material non-disclosure may be reviewed\nunder applicable law and policy terms.\n All benefits are subject to the sum insured, sub-limits, waiting periods, exclusions, and claim documentation requirements.\n Real insurance policies may contain endorsements, regulatory requirements, definitions, and exceptions not represented in\nthis simplified sample.\nEnd of sample policy — fictional training material only.\n\n[SOURCE 4]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: d8b9b08d025729b16d8a\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 1\n SAMPLE HEALTH INSURANCE POLICY\n Synthetic training document for testing document ingestion and claims-rule extraction\nIMPORTANT TRAINING NOTICE\nThis document is fictional. It is not an insurance contract, does not represent an insurer, and must not be used to make real\ncoverage or payment decisions.\n1. Policy Overview\nThis sample describes a fictional individual health insurance plan. Benefits are subject to medical necessity, the policy\nperiod, limits, waiting periods, exclusions, and documentation requirements. All amounts and conditions are illustrative.\nPolicy field\nIllustrative value\nProduct name\nExample Secure Health Plan\nPolicy number\nDEMO-HI-2026-0001\nPolicyholder\nAlex Morgan (fictional)\nInsured persons\nPolicyholder and one dependent\nPolicy period\n01 January 2026 to 31 December 2026\nSum insured\nINR 500,000 (five lakh)\nGeographic scope\nIndia, subject to policy terms\n2. Covered Benefits\n Inpatient hospitalization: Eligible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 2\n\n[SOURCE 5]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: b64db5acef2e2886962f\nContent:\nical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, including hernia, cataract, joint replacement, and benign prostate\nconditions.\n Pre-existing diseases: 36 months of continuous coverage, subject to applicable law and the policy definition.\n5. Exclusions\n Cosmetic or plastic surgery unless medically necessary following an accident, burn, or cancer treatment and accepted\nunder the policy.\n Rest cures, custodial care, or admission primarily for observation without active treatment.",
+        "retrieved_sources": 5,
+        "citation_valid": true,
+        "citation_coverage": true,
+        "citation_traceable": true,
+        "cited_labels": [
+          "[SOURCE 1]",
+          "[SOURCE 2]",
+          "[SOURCE 3]",
+          "[SOURCE 4]",
+          "[SOURCE 5]"
+        ],
+        "invalid_labels": [],
+        "traceability": [
+          {
+            "label": "[SOURCE 1]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "08c4bba8457d83a98a1d"
+            }
+          },
+          {
+            "label": "[SOURCE 2]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "38e8a642e0f695cf0262"
+            }
+          },
+          {
+            "label": "[SOURCE 3]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 2,
+              "chunk_id": "3d4f36f3b4f193206efd"
+            }
+          },
+          {
+            "label": "[SOURCE 4]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "d8b9b08d025729b16d8a"
+            }
+          },
+          {
+            "label": "[SOURCE 5]",
+            "metadata_found": true,
+            "metadata_complete": true,
+            "metadata": {
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "b64db5acef2e2886962f"
+            }
+          }
+        ],
+        "expected_terms": [
+          "policy clause",
+          "facts"
+        ],
+        "matched_terms": [
+          "policy clause",
+          "facts"
+        ],
+        "unsupported_terms": [],
+        "term_support": 1.0
+      },
+      "groundedness": {
+        "id": "RAG006",
+        "question": "What should a denial decision explain?",
+        "answer": "MOCK MODE — This is retrieved policy evidence, not an LLM-generated interpretation.\n\nUse the following source material to verify the answer:\n\n[SOURCE 1]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 08c4bba8457d83a98a1d\nContent:\n, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending status; it should not automatically be treated as a\nfinal denial.\n An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\n Any denial should identify the relevant policy clause and explain the facts supporting the decision. This is a sample\nworkflow rule only.\n8. Illustrative Claim Scenarios\n Scenario A: An insured is admitted for two nights for an eligible acute infection after the initial waiting period. The hospital\nprovides an itemized bill and discharge summary. Proceed to benefit and limit assessment.\n Scenario B: An insured seeks reimbursement for cataract surgery during the first 12 months of coverage. Review the\n24-month specified-condition waiting period.\n Scenario C: A reimbursement claim is submitted without a discharge summary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of\n\n[SOURCE 2]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 38e8a642e0f695cf0262\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 2\n Non-medical consumables and personal comfort items unless expressly listed as covered.\n Treatment arising from professional hazardous sports unless specifically endorsed.\n Unproven or experimental treatment not accepted under applicable clinical standards or policy terms.\n6. Claim Submission Requirements\n Cashless claims: The network hospital must submit a pre-authorization request with diagnosis, proposed treatment, and\nestimated expenses. Approval is subject to review and is not a guarantee of final payment.\n Reimbursement claims: Submit a completed claim form, itemized hospital bills, payment receipts, discharge summary,\nprescriptions, diagnostic reports, and proof of identity.\n The insurer may request additional records reasonably required to assess the claim. Retain original documents until\nsettlement.\n7. Claim Review and Decision Rules\n A claim may be payable only when the insured is covered on the treatment date, treatment is medically necessary, the\ncondition is not excluded, and applicable waiting periods and limits are satisfied.\n A missing document should trigger a request for information or pending sta\n\n[SOURCE 3]\nDocument: sample_policy.pdf\nPage: 2\nChunk ID: 3d4f36f3b4f193206efd\nContent:\nmary. Mark it as requiring information and\nrequest the missing document before a final decision.\n9. Definitions\n Medically necessary: Treatment appropriate and required for diagnosis or treatment of an illness or injury, consistent with\naccepted medical practice.\n Network hospital: A hospital contracted for cashless services under this fictional plan.\n Pre-existing disease: A condition falling within the definition and look-back rules of the applicable policy wording.\n10. General Conditions\n The policyholder must provide accurate information at proposal and renewal. Material non-disclosure may be reviewed\nunder applicable law and policy terms.\n All benefits are subject to the sum insured, sub-limits, waiting periods, exclusions, and claim documentation requirements.\n Real insurance policies may contain endorsements, regulatory requirements, definitions, and exceptions not represented in\nthis simplified sample.\nEnd of sample policy — fictional training material only.\n\n[SOURCE 4]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: d8b9b08d025729b16d8a\nContent:\nSAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS\nPage 1\n SAMPLE HEALTH INSURANCE POLICY\n Synthetic training document for testing document ingestion and claims-rule extraction\nIMPORTANT TRAINING NOTICE\nThis document is fictional. It is not an insurance contract, does not represent an insurer, and must not be used to make real\ncoverage or payment decisions.\n1. Policy Overview\nThis sample describes a fictional individual health insurance plan. Benefits are subject to medical necessity, the policy\nperiod, limits, waiting periods, exclusions, and documentation requirements. All amounts and conditions are illustrative.\nPolicy field\nIllustrative value\nProduct name\nExample Secure Health Plan\nPolicy number\nDEMO-HI-2026-0001\nPolicyholder\nAlex Morgan (fictional)\nInsured persons\nPolicyholder and one dependent\nPolicy period\n01 January 2026 to 31 December 2026\nSum insured\nINR 500,000 (five lakh)\nGeographic scope\nIndia, subject to policy terms\n2. Covered Benefits\n Inpatient hospitalization: Eligible medically necessary inpatient expenses are covered for admission of at least 24\nconsecutive hours, except listed day-care procedures.\n Day-care treatment: Listed procedures requiring less than 2\n\n[SOURCE 5]\nDocument: sample_policy.pdf\nPage: 1\nChunk ID: b64db5acef2e2886962f\nContent:\nical necessity.\n4. Waiting Periods\n Initial waiting period: 30 days from first policy commencement, except claims arising from accidents.\n Specified conditions: 24 months for selected conditions, including hernia, cataract, joint replacement, and benign prostate\nconditions.\n Pre-existing diseases: 36 months of continuous coverage, subject to applicable law and the policy definition.\n5. Exclusions\n Cosmetic or plastic surgery unless medically necessary following an accident, burn, or cancer treatment and accepted\nunder the policy.\n Rest cures, custodial care, or admission primarily for observation without active treatment.",
+        "groundedness_proxy": 1.0,
+        "answer_term_coverage": 1.0,
+        "cited_evidence_support": 1.0,
+        "cited_source_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "expected_terms": [
+          "policy clause",
+          "facts"
+        ],
+        "answer_terms_found": [
+          "policy clause",
+          "facts"
+        ],
+        "supported_answer_terms": [
+          "policy clause",
+          "facts"
+        ],
+        "unsupported_answer_terms": [],
+        "missing_answer_terms": []
+      }
+    }
+  ]
+}

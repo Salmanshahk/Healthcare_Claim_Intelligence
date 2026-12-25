@@ -1,0 +1,255 @@
+{
+  "evaluation_type": "rag_evidence_sufficiency",
+  "total_questions": 10,
+  "metrics": {
+    "status_classification_accuracy": 1.0,
+    "average_supported_evidence_coverage": 1.0,
+    "supported_questions": 6,
+    "partial_questions": 1,
+    "unsupported_questions": 3
+  },
+  "category_metrics": {
+    "partial": {
+      "count": 1,
+      "classification_accuracy": 1.0
+    },
+    "supported": {
+      "count": 6,
+      "classification_accuracy": 1.0
+    },
+    "unsupported": {
+      "count": 3,
+      "classification_accuracy": 1.0
+    }
+  },
+  "per_question": [
+    {
+      "id": "EVD001",
+      "question": "What is the waiting period for pre-existing diseases?",
+      "expected_status": "supported",
+      "observed_status": "supported",
+      "status_match": true,
+      "classification_reason": "all_expected_evidence_retrieved",
+      "matched_terms": [
+        "36 months",
+        "continuous coverage"
+      ],
+      "missing_evidence_terms": [],
+      "expected_missing_terms": [],
+      "missing_information_detected": false,
+      "evidence_coverage": 1.0,
+      "expected_page_match": true,
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": 3
+    },
+    {
+      "id": "EVD002",
+      "question": "What is the initial waiting period under the policy?",
+      "expected_status": "supported",
+      "observed_status": "supported",
+      "status_match": true,
+      "classification_reason": "all_expected_evidence_retrieved",
+      "matched_terms": [
+        "30 days",
+        "accidents"
+      ],
+      "missing_evidence_terms": [],
+      "expected_missing_terms": [],
+      "missing_information_detected": false,
+      "evidence_coverage": 1.0,
+      "expected_page_match": true,
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": 3
+    },
+    {
+      "id": "EVD003",
+      "question": "What is the cataract sub-limit?",
+      "expected_status": "supported",
+      "observed_status": "supported",
+      "status_match": true,
+      "classification_reason": "all_expected_evidence_retrieved",
+      "matched_terms": [
+        "INR 40,000",
+        "per eye"
+      ],
+      "missing_evidence_terms": [],
+      "expected_missing_terms": [],
+      "missing_information_detected": false,
+      "evidence_coverage": 1.0,
+      "expected_page_match": true,
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": 3
+    },
+    {
+      "id": "EVD004",
+      "question": "What documents are required for reimbursement claims?",
+      "expected_status": "supported",
+      "observed_status": "supported",
+      "status_match": true,
+      "classification_reason": "all_expected_evidence_retrieved",
+      "matched_terms": [
+        "itemized hospital bills",
+        "payment receipts",
+        "discharge summary"
+      ],
+      "missing_evidence_terms": [],
+      "expected_missing_terms": [],
+      "missing_information_detected": false,
+      "evidence_coverage": 1.0,
+      "expected_page_match": true,
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": 3
+    },
+    {
+      "id": "EVD005",
+      "question": "What should happen if a reimbursement claim is missing a discharge summary?",
+      "expected_status": "supported",
+      "observed_status": "supported",
+      "status_match": true,
+      "classification_reason": "all_expected_evidence_retrieved",
+      "matched_terms": [
+        "missing document",
+        "request",
+        "pending"
+      ],
+      "missing_evidence_terms": [],
+      "expected_missing_terms": [],
+      "missing_information_detected": false,
+      "evidence_coverage": 1.0,
+      "expected_page_match": true,
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": 3
+    },
+    {
+      "id": "EVD006",
+      "question": "What should a denial decision explain?",
+      "expected_status": "supported",
+      "observed_status": "supported",
+      "status_match": true,
+      "classification_reason": "all_expected_evidence_retrieved",
+      "matched_terms": [
+        "policy clause",
+        "facts"
+      ],
+      "missing_evidence_terms": [],
+      "expected_missing_terms": [],
+      "missing_information_detected": false,
+      "evidence_coverage": 1.0,
+      "expected_page_match": true,
+      "retrieved_pages": [
+        2
+      ],
+      "retrieved_chunks": 3
+    },
+    {
+      "id": "EVD007",
+      "question": "Which hospitals are included in the policy's network?",
+      "expected_status": "partial",
+      "observed_status": "partial",
+      "status_match": true,
+      "classification_reason": "requested_information_absent",
+      "matched_terms": [
+        "network hospital"
+      ],
+      "missing_evidence_terms": [],
+      "expected_missing_terms": [
+        "hospital names",
+        "network provider list"
+      ],
+      "missing_information_detected": true,
+      "evidence_coverage": 1.0,
+      "expected_page_match": true,
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": 3
+    },
+    {
+      "id": "EVD008",
+      "question": "What is the maternity coverage limit under this policy?",
+      "expected_status": "unsupported",
+      "observed_status": "unsupported",
+      "status_match": true,
+      "classification_reason": "no_matching_evidence",
+      "matched_terms": [],
+      "missing_evidence_terms": [],
+      "expected_missing_terms": [
+        "maternity coverage",
+        "coverage limit"
+      ],
+      "missing_information_detected": true,
+      "evidence_coverage": 0.0,
+      "expected_page_match": false,
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": 3
+    },
+    {
+      "id": "EVD009",
+      "question": "What is the customer care phone number?",
+      "expected_status": "unsupported",
+      "observed_status": "unsupported",
+      "status_match": true,
+      "classification_reason": "no_matching_evidence",
+      "matched_terms": [],
+      "missing_evidence_terms": [],
+      "expected_missing_terms": [
+        "customer care phone number"
+      ],
+      "missing_information_detected": true,
+      "evidence_coverage": 0.0,
+      "expected_page_match": false,
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": 3
+    },
+    {
+      "id": "EVD010",
+      "question": "What is the interest rate on a personal loan?",
+      "expected_status": "unsupported",
+      "observed_status": "unsupported",
+      "status_match": true,
+      "classification_reason": "no_matching_evidence",
+      "matched_terms": [],
+      "missing_evidence_terms": [],
+      "expected_missing_terms": [
+        "personal loan interest rate"
+      ],
+      "missing_information_detected": true,
+      "evidence_coverage": 0.0,
+      "expected_page_match": false,
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "retrieved_chunks": 3
+    }
+  ],
+  "limitations": [
+    "Evidence matching uses normalized literal term matching.",
+    "Expected pages are document-location indicators, not proof of entailment.",
+    "Expected missing information is benchmark metadata, not independently discovered absence.",
+    "Unsupported classification does not establish semantic abstention capability.",
+    "This benchmark does not establish production answer correctness."
+  ]
+}
