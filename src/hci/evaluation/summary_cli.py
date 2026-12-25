@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import argparse
@@ -23,6 +22,33 @@ def load_report(path: Path) -> dict[str, Any]:
 
     if not isinstance(report.get("per_question"), list):
         raise ValueError(f"Missing per_question results: {path}")
+
+    return report
+
+
+def load_answer_quality_report(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Answer-quality report not found: {path}"
+        )
+
+    with path.open(encoding="utf-8") as file:
+        report = json.load(file)
+
+    if not isinstance(report, dict):
+        raise ValueError(
+            f"Invalid answer-quality report structure: {path}"
+        )
+
+    if not isinstance(report.get("results"), list):
+        raise ValueError(
+            f"Missing answer-quality results: {path}"
+        )
+
+    if not isinstance(report.get("summary"), dict):
+        raise ValueError(
+            f"Missing answer-quality summary: {path}"
+        )
 
     return report
 
@@ -55,6 +81,7 @@ def build_summary(
     retrieval: dict[str, Any],
     citation: dict[str, Any],
     groundedness: dict[str, Any],
+    answer_quality: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
 
     reports = {
@@ -83,16 +110,12 @@ def build_summary(
     per_question = []
 
     for question_id in question_ids:
-        retrieval_item = indexed["retrieval"][question_id]
-        citation_item = indexed["citation"][question_id]
-        groundedness_item = indexed["groundedness"][question_id]
-
         per_question.append({
             "id": question_id,
-            "question": retrieval_item.get("question"),
-            "retrieval": retrieval_item,
-            "citation": citation_item,
-            "groundedness": groundedness_item,
+            "question": indexed["retrieval"][question_id].get("question"),
+            "retrieval": indexed["retrieval"][question_id],
+            "citation": indexed["citation"][question_id],
+            "groundedness": indexed["groundedness"][question_id],
         })
 
     metrics = {}
@@ -103,23 +126,48 @@ def build_summary(
         for metric_name, value in report_metrics.items():
             metrics[f"{report_name}.{metric_name}"] = value
 
-    return {
+    evaluation_components = [
+        "retrieval",
+        "citation",
+        "groundedness",
+    ]
+
+    summary = {
         "evaluation_type": "consolidated_rag_evaluation",
         "total_questions": len(question_ids),
-        "evaluation_components": [
-            "retrieval",
-            "citation",
-            "groundedness",
-        ],
+        "evaluation_components": evaluation_components,
         "evaluation_note": (
             "Groundedness metrics are lexical evidence proxies. "
             "Citation metrics validate labels and metadata traceability. "
             "Mock generation does not independently validate LLM quality. "
+            "Answer-quality evaluation uses manually curated lexical "
+            "phrase matching, not semantic entailment. Its sample answers "
+            "are manually authored, not live LLM-generated answers. "
             "Results are based on a small synthetic policy dataset."
         ),
         "metrics": metrics,
         "per_question": per_question,
     }
+
+    if answer_quality is not None:
+        answer_quality_summary = answer_quality["summary"]
+
+        for metric_name, value in answer_quality_summary.items():
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                metrics[f"answer_quality.{metric_name}"] = value
+
+        evaluation_components.append("answer_quality")
+
+        summary["answer_quality"] = {
+            "assessment_type": answer_quality.get("assessment_type"),
+            "is_semantic_entailment": answer_quality.get(
+                "is_semantic_entailment"
+            ),
+            "summary": answer_quality_summary,
+            "results": answer_quality["results"],
+        }
+
+    return summary
 
 
 def main() -> None:
@@ -151,10 +199,22 @@ def main() -> None:
         args.directory / "groundedness_evaluation.json"
     )
 
+    answer_quality_path = (
+        args.directory / "answer_quality_evaluation.json"
+    )
+
+    answer_quality = None
+
+    if answer_quality_path.exists():
+        answer_quality = load_answer_quality_report(
+            answer_quality_path
+        )
+
     summary = build_summary(
         retrieval,
         citation,
         groundedness,
+        answer_quality,
     )
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -166,6 +226,7 @@ def main() -> None:
 
     print("\n===== CONSOLIDATED RAG EVALUATION =====")
     print(f"Questions: {summary['total_questions']}")
+    print(f"Components: {', '.join(summary['evaluation_components'])}")
 
     for metric, value in summary["metrics"].items():
         print(f"{metric}: {value}")

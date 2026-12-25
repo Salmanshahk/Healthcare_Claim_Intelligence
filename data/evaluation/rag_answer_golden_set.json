@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ANS001",
+    "question": "What is the waiting period for pre-existing diseases?",
+    "expected_answer": "Pre-existing diseases have a 36-month waiting period, subject to continuous coverage and applicable policy definitions.",
+    "required_facts": [
+      "36 months",
+      "continuous coverage"
+    ],
+    "contradictory_claims": [
+      "immediately covered",
+      "no waiting period",
+      "24 months"
+    ]
+  },
+  {
+    "id": "ANS002",
+    "question": "What happens if a reimbursement claim is missing a discharge summary?",
+    "expected_answer": "The insurer may request the missing document or keep the claim pending. Missing documentation should not automatically be treated as a final denial.",
+    "required_facts": [
+      "request",
+      "pending",
+      "not automatically",
+      "final denial"
+    ],
+    "contradictory_claims": [
+      "automatically rejected",
+      "automatically denied",
+      "immediate final denial"
+    ]
+  },
+  {
+    "id": "ANS003",
+    "question": "How should expenses exceeding a policy sub-limit be handled?",
+    "expected_answer": "The payable expense may be reduced to the applicable sub-limit, and the reason and calculation should be recorded.",
+    "required_facts": [
+      "sub-limit",
+      "applicable limit",
+      "reason",
+      "calculation"
+    ],
+    "contradictory_claims": [
+      "always paid in full",
+      "no sub-limit applies"
+    ]
+  }
+]

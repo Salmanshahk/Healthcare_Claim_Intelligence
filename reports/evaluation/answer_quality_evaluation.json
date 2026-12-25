@@ -1,0 +1,58 @@
+{
+  "evaluation_type": "deterministic_answer_quality",
+  "assessment_type": "lexical_heuristic",
+  "is_semantic_entailment": false,
+  "generated_at": "2026-12-25T23:22:35.132618+00:00",
+  "summary": {
+    "total_questions": 3,
+    "complete_answers": 3,
+    "incomplete_answers": 0,
+    "completeness_rate": 1.0,
+    "average_required_fact_coverage": 1.0
+  },
+  "results": [
+    {
+      "id": "ANS001",
+      "required_fact_coverage": 1.0,
+      "matched_facts": [
+        "36 months",
+        "continuous coverage"
+      ],
+      "missing_facts": [],
+      "contradictory_phrase_hits": [],
+      "answer_complete": true,
+      "assessment_type": "lexical_heuristic",
+      "is_semantic_entailment": false
+    },
+    {
+      "id": "ANS002",
+      "required_fact_coverage": 1.0,
+      "matched_facts": [
+        "request",
+        "pending",
+        "not automatically",
+        "final denial"
+      ],
+      "missing_facts": [],
+      "contradictory_phrase_hits": [],
+      "answer_complete": true,
+      "assessment_type": "lexical_heuristic",
+      "is_semantic_entailment": false
+    },
+    {
+      "id": "ANS003",
+      "required_fact_coverage": 1.0,
+      "matched_facts": [
+        "sub-limit",
+        "applicable limit",
+        "reason",
+        "calculation"
+      ],
+      "missing_facts": [],
+      "contradictory_phrase_hits": [],
+      "answer_complete": true,
+      "assessment_type": "lexical_heuristic",
+      "is_semantic_entailment": false
+    }
+  ]
+}

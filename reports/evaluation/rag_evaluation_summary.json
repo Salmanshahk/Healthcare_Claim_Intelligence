@@ -4,9 +4,10 @@
   "evaluation_components": [
     "retrieval",
     "citation",
-    "groundedness"
+    "groundedness",
+    "answer_quality"
   ],
-  "evaluation_note": "Groundedness metrics are lexical evidence proxies. Citation metrics validate labels and metadata traceability. Mock generation does not independently validate LLM quality. Results are based on a small synthetic policy dataset.",
+  "evaluation_note": "Groundedness metrics are lexical evidence proxies. Citation metrics validate labels and metadata traceability. Mock generation does not independently validate LLM quality. Answer-quality evaluation uses manually curated lexical phrase matching, not semantic entailment. Its sample answers are manually authored, not live LLM-generated answers. Results are based on a small synthetic policy dataset.",
   "metrics": {
     "retrieval.recall_at_1": 1.0,
     "retrieval.recall_at_3": 1.0,
@@ -20,7 +21,12 @@
     "citation.average_term_support": 1.0,
     "groundedness.average_groundedness_proxy": 1.0,
     "groundedness.average_answer_term_coverage": 1.0,
-    "groundedness.average_cited_evidence_support": 1.0
+    "groundedness.average_cited_evidence_support": 1.0,
+    "answer_quality.total_questions": 3,
+    "answer_quality.complete_answers": 3,
+    "answer_quality.incomplete_answers": 0,
+    "answer_quality.completeness_rate": 1.0,
+    "answer_quality.average_required_fact_coverage": 1.0
   },
   "per_question": [
     {
@@ -1049,5 +1055,61 @@
         "missing_answer_terms": []
       }
     }
-  ]
+  ],
+  "answer_quality": {
+    "assessment_type": "lexical_heuristic",
+    "is_semantic_entailment": false,
+    "summary": {
+      "total_questions": 3,
+      "complete_answers": 3,
+      "incomplete_answers": 0,
+      "completeness_rate": 1.0,
+      "average_required_fact_coverage": 1.0
+    },
+    "results": [
+      {
+        "id": "ANS001",
+        "required_fact_coverage": 1.0,
+        "matched_facts": [
+          "36 months",
+          "continuous coverage"
+        ],
+        "missing_facts": [],
+        "contradictory_phrase_hits": [],
+        "answer_complete": true,
+        "assessment_type": "lexical_heuristic",
+        "is_semantic_entailment": false
+      },
+      {
+        "id": "ANS002",
+        "required_fact_coverage": 1.0,
+        "matched_facts": [
+          "request",
+          "pending",
+          "not automatically",
+          "final denial"
+        ],
+        "missing_facts": [],
+        "contradictory_phrase_hits": [],
+        "answer_complete": true,
+        "assessment_type": "lexical_heuristic",
+        "is_semantic_entailment": false
+      },
+      {
+        "id": "ANS003",
+        "required_fact_coverage": 1.0,
+        "matched_facts": [
+          "sub-limit",
+          "applicable limit",
+          "reason",
+          "calculation"
+        ],
+        "missing_facts": [],
+        "contradictory_phrase_hits": [],
+        "answer_complete": true,
+        "assessment_type": "lexical_heuristic",
+        "is_semantic_entailment": false
+      }
+    ]
+  }
 }
