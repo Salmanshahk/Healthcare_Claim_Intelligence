@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 import re
@@ -13,11 +14,38 @@ class RAGGenerationError(RuntimeError):
     """Raised when policy answer generation fails."""
 
 
-def extract_source_labels(context: str) -> list[str]:
-    """Extract unique source labels from retrieved policy context."""
-    labels = re.findall(r"\[SOURCE\s+\d+\]", context)
-
+def extract_source_labels(text: str) -> list[str]:
+    """Extract unique source labels from text."""
+    labels = re.findall(r"\[SOURCE\s+\d+\]", text)
     return list(dict.fromkeys(labels))
+
+
+def validate_citations(answer: str, context: str) -> None:
+    """Ensure generated citations refer to retrieved sources."""
+    available = set(extract_source_labels(context))
+    cited = set(extract_source_labels(answer))
+
+    invalid = cited - available
+
+    if invalid:
+        raise RAGGenerationError(
+            f"Answer contains unsupported citations: {sorted(invalid)}"
+        )
+
+    if available and not cited:
+        raise RAGGenerationError(
+            "Generated answer does not contain a source citation."
+        )
+
+
+def generate_mock_answer(context: str) -> str:
+    """Return retrieved evidence without pretending to generate an LLM answer."""
+    return (
+        "MOCK MODE — This is retrieved policy evidence, "
+        "not an LLM-generated interpretation.\n\n"
+        "Use the following source material to verify the answer:\n\n"
+        f"{context}"
+    )
 
 
 def generate_policy_answer(
@@ -26,12 +54,8 @@ def generate_policy_answer(
     client: Any | None = None,
     settings: Settings | None = None,
 ) -> dict:
-    """
-    Generate a grounded policy answer using OpenAI.
+    """Generate a policy response using the configured provider."""
 
-    The caller supplies the retrieved policy context.
-    No unsupported policy facts should be introduced.
-    """
     if not isinstance(question, str) or not question.strip():
         raise ValueError("Question cannot be empty.")
 
@@ -39,6 +63,24 @@ def generate_policy_answer(
         raise ValueError("Policy context cannot be empty.")
 
     settings = settings or get_settings()
+    provider = settings.llm_provider.strip().lower()
+
+    # No API call or API key required in mock mode.
+    if provider == "mock":
+        answer = generate_mock_answer(context)
+        validate_citations(answer, context)
+
+        return {
+            "answer": answer,
+            "citations": extract_source_labels(answer),
+            "model": "mock",
+            "provider": "mock",
+        }
+
+    if provider != "openai":
+        raise RAGGenerationError(
+            f"Unsupported LLM provider: {provider}"
+        )
 
     if client is None:
         if not settings.openai_api_key:
@@ -81,10 +123,14 @@ def generate_policy_answer(
                 "The LLM returned an empty answer."
             )
 
+        answer = answer.strip()
+        validate_citations(answer, context)
+
         return {
-            "answer": answer.strip(),
-            "citations": extract_source_labels(context),
+            "answer": answer,
+            "citations": extract_source_labels(answer),
             "model": settings.openai_model,
+            "provider": "openai",
         }
 
     except OpenAIError as exc:

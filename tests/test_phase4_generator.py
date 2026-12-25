@@ -60,8 +60,9 @@ def test_generate_policy_answer():
     client = FakeOpenAIClient()
 
     settings = Settings(
-        openai_api_key="test-key",
-        openai_model="gpt-4.1-mini",
+    llm_provider="openai",
+    openai_api_key=None,
+    openai_model="gpt-4.1-mini",
     )
 
     context = """
@@ -119,6 +120,7 @@ def test_generation_rejects_empty_context():
 
 def test_generation_requires_api_key():
     settings = Settings(
+        llm_provider="openai",
         openai_api_key=None,
         openai_model="gpt-4.1-mini",
     )
@@ -138,6 +140,7 @@ def test_generation_rejects_empty_llm_response():
     client = FakeOpenAIClient(answer="")
 
     settings = Settings(
+        llm_provider="openai",
         openai_api_key="test-key",
         openai_model="gpt-4.1-mini",
     )
@@ -151,4 +154,49 @@ def test_generation_rejects_empty_llm_response():
             context="[SOURCE 1] Waiting period is 36 months.",
             client=client,
             settings=settings,
+        )
+
+
+def test_mock_generation_works_without_api_key():
+    settings = Settings(llm_provider="mock")
+
+    context = """
+    [SOURCE 1]
+    Document: sample_policy.pdf
+    Page: 1
+    Content:
+    Pre-existing diseases have a waiting period of 36 months.
+    """
+
+    result = generate_policy_answer(
+        question="What is the waiting period?",
+        context=context,
+        settings=settings,
+    )
+
+    assert result["provider"] == "mock"
+    assert result["model"] == "mock"
+    assert "[SOURCE 1]" in result["answer"]
+
+
+def test_invalid_citation_is_rejected():
+    from hci.rag.generator import validate_citations
+
+    context = "[SOURCE 1]\nWaiting period: 36 months."
+
+    answer = "Waiting period is 36 months. [SOURCE 2]"
+
+    with pytest.raises(RAGGenerationError):
+        validate_citations(answer, context)
+
+
+def test_answer_without_citation_is_rejected():
+    from hci.rag.generator import validate_citations
+
+    context = "[SOURCE 1]\nWaiting period: 36 months."
+
+    with pytest.raises(RAGGenerationError):
+        validate_citations(
+            "Waiting period is 36 months.",
+            context,
         )

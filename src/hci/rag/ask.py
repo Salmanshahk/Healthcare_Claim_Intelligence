@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+from unittest import result
 
 from hci.rag.context import build_policy_context
 from hci.rag.generator import (
@@ -113,6 +114,8 @@ def main():
         )
         sys.exit(1)
 
+    print(f"Provider: {result.get('provider', 'unknown')}")
+
     print("\n===== POLICY ANSWER =====")
     print(result["answer"])
 
@@ -128,6 +131,7 @@ def main():
             print(f"Chunk ID: {citation['chunk_id']}")
 
     print("\n===== GENERATION METADATA =====")
+    print(f"Provider: {result.get('provider', 'unknown')}")
     print(f"Model: {result['model'] or 'Not used'}")
     print(f"Retrieved sources: {result['retrieved_chunks']}")
 

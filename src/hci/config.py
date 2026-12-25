@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     max_upload_mb: int = 25
 
+    llm_provider: str = "mock"
+
     openai_api_key: str | None = None
     openai_model: str = "gpt-4.1-mini"
 
