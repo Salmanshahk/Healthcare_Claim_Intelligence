@@ -1,0 +1,159 @@
+[
+  {
+    "timestamp": "2026-12-26T21:06:10.128766+00:00",
+    "evaluation_type": "consolidated_rag_evaluation",
+    "total_questions": 6,
+    "evaluation_components": [
+      "retrieval",
+      "citation",
+      "groundedness",
+      "answer_quality"
+    ],
+    "metrics": {
+      "retrieval.recall_at_1": 1.0,
+      "retrieval.recall_at_3": 1.0,
+      "retrieval.recall_at_5": 1.0,
+      "retrieval.mrr": 1.0,
+      "retrieval.average_term_coverage": 1.0,
+      "retrieval.hit_rate_at_max_k": 1.0,
+      "citation.citation_validity_rate": 1,
+      "citation.citation_coverage_rate": 1,
+      "citation.citation_traceability_rate": 1,
+      "citation.average_term_support": 1.0,
+      "groundedness.average_groundedness_proxy": 1.0,
+      "groundedness.average_answer_term_coverage": 1.0,
+      "groundedness.average_cited_evidence_support": 1.0,
+      "answer_quality.total_questions": 3,
+      "answer_quality.complete_answers": 3,
+      "answer_quality.incomplete_answers": 0,
+      "answer_quality.completeness_rate": 1.0,
+      "answer_quality.average_required_fact_coverage": 1.0
+    },
+    "metric_changes": {},
+    "regressions": []
+  },
+  {
+    "timestamp": "2026-12-26T21:06:41.492539+00:00",
+    "evaluation_type": "consolidated_rag_evaluation",
+    "total_questions": 6,
+    "evaluation_components": [
+      "retrieval",
+      "citation",
+      "groundedness",
+      "answer_quality"
+    ],
+    "metrics": {
+      "retrieval.recall_at_1": 1.0,
+      "retrieval.recall_at_3": 1.0,
+      "retrieval.recall_at_5": 1.0,
+      "retrieval.mrr": 1.0,
+      "retrieval.average_term_coverage": 1.0,
+      "retrieval.hit_rate_at_max_k": 1.0,
+      "citation.citation_validity_rate": 1,
+      "citation.citation_coverage_rate": 1,
+      "citation.citation_traceability_rate": 1,
+      "citation.average_term_support": 1.0,
+      "groundedness.average_groundedness_proxy": 1.0,
+      "groundedness.average_answer_term_coverage": 1.0,
+      "groundedness.average_cited_evidence_support": 1.0,
+      "answer_quality.total_questions": 3,
+      "answer_quality.complete_answers": 3,
+      "answer_quality.incomplete_answers": 0,
+      "answer_quality.completeness_rate": 1.0,
+      "answer_quality.average_required_fact_coverage": 1.0
+    },
+    "metric_changes": {
+      "retrieval.recall_at_1": {
+        "previous": 1.0,
+        "current": 1.0,
+        "change": 0.0
+      },
+      "retrieval.recall_at_3": {
+        "previous": 1.0,
+        "current": 1.0,
+        "change": 0.0
+      },
+      "retrieval.recall_at_5": {
+        "previous": 1.0,
+        "current": 1.0,
+        "change": 0.0
+      },
+      "retrieval.mrr": {
+        "previous": 1.0,
+        "current": 1.0,
+        "change": 0.0
+      },
+      "retrieval.average_term_coverage": {
+        "previous": 1.0,
+        "current": 1.0,
+        "change": 0.0
+      },
+      "retrieval.hit_rate_at_max_k": {
+        "previous": 1.0,
+        "current": 1.0,
+        "change": 0.0
+      },
+      "citation.citation_validity_rate": {
+        "previous": 1,
+        "current": 1,
+        "change": 0
+      },
+      "citation.citation_coverage_rate": {
+        "previous": 1,
+        "current": 1,
+        "change": 0
+      },
+      "citation.citation_traceability_rate": {
+        "previous": 1,
+        "current": 1,
+        "change": 0
+      },
+      "citation.average_term_support": {
+        "previous": 1.0,
+        "current": 1.0,
+        "change": 0.0
+      },
+      "groundedness.average_groundedness_proxy": {
+        "previous": 1.0,
+        "current": 1.0,
+        "change": 0.0
+      },
+      "groundedness.average_answer_term_coverage": {
+        "previous": 1.0,
+        "current": 1.0,
+        "change": 0.0
+      },
+      "groundedness.average_cited_evidence_support": {
+        "previous": 1.0,
+        "current": 1.0,
+        "change": 0.0
+      },
+      "answer_quality.total_questions": {
+        "previous": 3,
+        "current": 3,
+        "change": 0
+      },
+      "answer_quality.complete_answers": {
+        "previous": 3,
+        "current": 3,
+        "change": 0
+      },
+      "answer_quality.incomplete_answers": {
+        "previous": 0,
+        "current": 0,
+        "change": 0
+      },
+      "answer_quality.completeness_rate": {
+        "previous": 1.0,
+        "current": 1.0,
+        "change": 0.0
+      },
+      "answer_quality.average_required_fact_coverage": {
+        "previous": 1.0,
+        "current": 1.0,
+        "change": 0.0
+      }
+    },
+    "regressions": []
+  }
+]

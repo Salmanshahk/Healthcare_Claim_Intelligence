@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 from typing import Any
+from hci.evaluation.history import append_evaluation_history
 
 
 DEFAULT_DIR = Path("reports/evaluation")
@@ -223,6 +224,16 @@ def main() -> None:
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+
+    history_entry = append_evaluation_history(summary)
+
+    print("\n===== EVALUATION HISTORY =====")
+    print("History entries updated.")
+    print(f"Timestamp: {history_entry['timestamp']}")
+    print(f"Regressions: {len(history_entry['regressions'])}")
+
+    for metric in history_entry["regressions"]:
+        print(f"REGRESSION: {metric}")
 
     print("\n===== CONSOLIDATED RAG EVALUATION =====")
     print(f"Questions: {summary['total_questions']}")
