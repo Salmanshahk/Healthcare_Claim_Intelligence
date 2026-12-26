@@ -36,6 +36,71 @@ def test_rejects_empty_dataset(tmp_path):
         load_answer_quality_dataset(path)
 
 
+def test_negated_automatic_denial_is_not_a_contradiction():
+    case = {
+        "id": "ANS002",
+        "required_facts": ["request"],
+        "contradictory_claims": ["automatically denied"],
+    }
+
+    result = evaluate_answer_quality(
+        "Missing documents should trigger a request rather than "
+        "automatically denied.",
+        case,
+    )
+
+    assert result["contradictory_phrase_hits"] == []
+    assert result["answer_complete"] is True
+
+
+def test_not_automatically_denied_is_not_a_contradiction():
+    case = {
+        "id": "ANS002",
+        "required_facts": ["request"],
+        "contradictory_claims": ["automatically denied"],
+    }
+
+    result = evaluate_answer_quality(
+        "Missing documents should not be automatically denied.",
+        case,
+    )
+
+    assert result["contradictory_phrase_hits"] == []
+
+
+def test_unnegated_automatic_denial_is_a_contradiction():
+    case = {
+        "id": "ANS002",
+        "required_facts": ["request"],
+        "contradictory_claims": ["automatically denied"],
+    }
+
+    result = evaluate_answer_quality(
+        "The insurer automatically denied the claim.",
+        case,
+    )
+
+    assert result["contradictory_phrase_hits"] == [
+        "automatically denied"
+    ]
+
+
+def test_negation_inside_contradictory_phrase_is_preserved():
+    case = {
+        "id": "ANS001",
+        "required_facts": ["36 months"],
+        "contradictory_claims": ["no waiting period"],
+    }
+
+    result = evaluate_answer_quality(
+        "There is no waiting period.",
+        case,
+    )
+
+    assert result["contradictory_phrase_hits"] == [
+        "no waiting period"
+    ]
+
 def test_rejects_duplicate_ids(tmp_path):
     item = {
         "id": "ANS001",

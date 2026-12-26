@@ -105,31 +105,60 @@ def _contains_phrase(text: str, phrase: str) -> bool:
     return re.search(pattern, normalized_text) is not None
 
 
+
+def _contains_unnegated_phrase(text: str, phrase: str) -> bool:
+    """Detect a contradictory phrase unless explicitly negated."""
+    normalized_text = _normalize_phrase(text)
+    normalized_phrase = _normalize_phrase(phrase)
+
+    pattern = rf"(?<!\w){re.escape(normalized_phrase)}(?!\w)"
+
+    negation_pattern = re.compile(
+        r"\b(?:not|never|rather than|instead of|"
+        r"should not|must not|would not|will not|"
+        r"does not|do not|is not|are not|"
+        r"was not|were not|cannot|without)\b"
+    )
+
+    for match in re.finditer(pattern, normalized_text):
+        preceding_words = normalized_text[:match.start()].split()[-5:]
+        context = " ".join(preceding_words)
+
+        if not negation_pattern.search(context):
+            return True
+
+    return False
+
+
+
 def evaluate_answer_quality(
     answer: str,
     benchmark_case: dict[str, Any],
 ) -> dict[str, Any]:
-    """Evaluate answer completeness using manually curated lexical phrases."""
+    """Evaluate answer completeness using curated lexical alternatives."""
 
     if not isinstance(answer, str) or not answer.strip():
         raise ValueError("Answer must be a non-empty string.")
 
     required_facts = benchmark_case["required_facts"]
     contradictory_claims = benchmark_case["contradictory_claims"]
+    alternatives = benchmark_case.get("required_fact_alternatives", {})
 
-    matched_facts = [
-        phrase for phrase in required_facts
-        if _contains_phrase(answer, phrase)
-    ]
+    matched_facts = []
+    missing_facts = []
 
-    missing_facts = [
-        phrase for phrase in required_facts
-        if not _contains_phrase(answer, phrase)
-    ]
+    for phrase in required_facts:
+        accepted_phrases = [phrase, *alternatives.get(phrase, [])]
+
+        if any(_contains_phrase(answer, candidate)
+               for candidate in accepted_phrases):
+            matched_facts.append(phrase)
+        else:
+            missing_facts.append(phrase)
 
     contradiction_hits = [
         phrase for phrase in contradictory_claims
-        if _contains_phrase(answer, phrase)
+        if _contains_unnegated_phrase(answer, phrase)
     ]
 
     coverage = len(matched_facts) / len(required_facts)

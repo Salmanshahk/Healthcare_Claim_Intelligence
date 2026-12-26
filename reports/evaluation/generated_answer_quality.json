@@ -1,0 +1,143 @@
+{
+  "evaluation_type": "generated_answer_quality",
+  "assessment_type": "lexical_heuristic",
+  "is_semantic_entailment": false,
+  "generated_at": "2026-12-26T20:09:54.147011+00:00",
+  "summary": {
+    "total_questions": 3,
+    "evaluated_answers": 3,
+    "failed_generations": 0,
+    "llm_generated_answers": 3,
+    "mock_evidence_outputs": 0,
+    "llm_complete_answers": 3,
+    "llm_completeness_rate": 1.0,
+    "llm_average_required_fact_coverage": 1.0
+  },
+  "results": [
+    {
+      "id": "ANS001",
+      "status": "evaluated",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "answer_origin": "llm_generated",
+      "interpretation_quality_applicable": true,
+      "evaluation_scope": "generated_answer_lexical_quality",
+      "citations": [
+        {
+          "source": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "b64db5acef2e2886962f"
+        },
+        {
+          "source": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "3d4f36f3b4f193206efd"
+        },
+        {
+          "source": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "08c4bba8457d83a98a1d"
+        }
+      ],
+      "retrieved_chunks": 3,
+      "answer_quality": {
+        "id": "ANS001",
+        "required_fact_coverage": 1.0,
+        "matched_facts": [
+          "36 months",
+          "continuous coverage"
+        ],
+        "missing_facts": [],
+        "contradictory_phrase_hits": [],
+        "answer_complete": true,
+        "assessment_type": "lexical_heuristic",
+        "is_semantic_entailment": false
+      }
+    },
+    {
+      "id": "ANS002",
+      "status": "evaluated",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "answer_origin": "llm_generated",
+      "interpretation_quality_applicable": true,
+      "evaluation_scope": "generated_answer_lexical_quality",
+      "citations": [
+        {
+          "source": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "08c4bba8457d83a98a1d"
+        },
+        {
+          "source": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "38e8a642e0f695cf0262"
+        },
+        {
+          "source": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "d8b9b08d025729b16d8a"
+        }
+      ],
+      "retrieved_chunks": 3,
+      "answer_quality": {
+        "id": "ANS002",
+        "required_fact_coverage": 1.0,
+        "matched_facts": [
+          "request",
+          "pending",
+          "not automatically",
+          "final denial"
+        ],
+        "missing_facts": [],
+        "contradictory_phrase_hits": [],
+        "answer_complete": true,
+        "assessment_type": "lexical_heuristic",
+        "is_semantic_entailment": false
+      }
+    },
+    {
+      "id": "ANS003",
+      "status": "evaluated",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "answer_origin": "llm_generated",
+      "interpretation_quality_applicable": true,
+      "evaluation_scope": "generated_answer_lexical_quality",
+      "citations": [
+        {
+          "source": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "08c4bba8457d83a98a1d"
+        },
+        {
+          "source": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "0ab6aad6e8966c5964c1"
+        },
+        {
+          "source": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "38e8a642e0f695cf0262"
+        }
+      ],
+      "retrieved_chunks": 3,
+      "answer_quality": {
+        "id": "ANS003",
+        "required_fact_coverage": 1.0,
+        "matched_facts": [
+          "sub-limit",
+          "applicable limit",
+          "reason",
+          "calculation"
+        ],
+        "missing_facts": [],
+        "contradictory_phrase_hits": [],
+        "answer_complete": true,
+        "assessment_type": "lexical_heuristic",
+        "is_semantic_entailment": false
+      }
+    }
+  ],
+  "evaluation_note": "Phrase matching is a lexical heuristic, not semantic entailment. Mock outputs are retrieved evidence and are excluded from LLM answer-quality aggregate metrics."
+}

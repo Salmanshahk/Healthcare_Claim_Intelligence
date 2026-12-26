@@ -1,0 +1,93 @@
+{
+  "evaluation_type": "generated_rag_answers",
+  "generated_at": "2026-12-26T19:51:33.098371+00:00",
+  "configuration": {
+    "top_k": 3,
+    "candidate_k": 6
+  },
+  "summary": {
+    "total_questions": 3,
+    "successful_generations": 3,
+    "failed_generations": 0
+  },
+  "results": [
+    {
+      "id": "ANS001",
+      "question": "What is the waiting period for pre-existing diseases?",
+      "status": "success",
+      "answer": "The waiting period for pre-existing diseases is **36 months of continuous coverage**, subject to applicable law and the policy definition. This is explicitly stated in [SOURCE 1]. \n\nNo additional conditions or exceptions are detailed in the context for this specific waiting period.",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "citations": [
+        {
+          "source": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "b64db5acef2e2886962f"
+        },
+        {
+          "source": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "3d4f36f3b4f193206efd"
+        },
+        {
+          "source": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "08c4bba8457d83a98a1d"
+        }
+      ],
+      "retrieved_chunks": 3
+    },
+    {
+      "id": "ANS002",
+      "question": "What happens if a reimbursement claim is missing a discharge summary?",
+      "status": "success",
+      "answer": "If a reimbursement claim is missing a discharge summary, **the claim is marked as requiring additional information, and the missing document is requested before a final decision**. This is explicitly outlined in **Scenario C** of the policy, which states that such claims should be flagged for information requests rather than automatically denied [SOURCE 1]. \n\nAdditionally, **Section 7 of the policy** emphasizes that missing documents should trigger a request for information or pending status, not an automatic denial [SOURCE 2]. The discharge summary is also listed as a required submission for reimbursement claims in **Section 6** [SOURCE 2]. \n\n**Key conditions/exceptions**:  \n- The insurer may request additional records to assess the claim [SOURCE 2].  \n- Missing documentation does not equate to a final denial; the claimant must provide the missing document first.  \n\nThis workflow is illustrative and applies specifically to scenarios where the discharge summary is absent.",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "citations": [
+        {
+          "source": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "08c4bba8457d83a98a1d"
+        },
+        {
+          "source": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "38e8a642e0f695cf0262"
+        },
+        {
+          "source": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "d8b9b08d025729b16d8a"
+        }
+      ],
+      "retrieved_chunks": 3
+    },
+    {
+      "id": "ANS003",
+      "question": "How should expenses exceeding a policy sub-limit be handled?",
+      "status": "success",
+      "answer": "**Direct Answer:**  \nExpenses exceeding a policy sub-limit may be reduced to the applicable limit. The insurer must record the reason and calculation for the reduction.  \n\n**Relevant Conditions/Exceptions:**  \n- This rule applies when the expense exceeds the specified sub-limit for a covered service (e.g., room rent, ICU charges, or cataract surgery).  \n- The reduction is subject to the policy's terms and must be documented with the rationale.  \n\n**Source Citations:**  \n- [SOURCE 1]: Explicitly states, \"An expense exceeding a sub-limit may be reduced to the applicable limit. Record the reason and calculation.\"  \n- [SOURCE 3]: Notes that the policy is \"SAMPLE / FICTIONAL — NOT FOR REAL COVERAGE DECISIONS,\" indicating this is a hypothetical scenario.  \n\n**Note:** The policy does not provide additional exceptions or conditions beyond the general rule in SOURCE 1.",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "citations": [
+        {
+          "source": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "08c4bba8457d83a98a1d"
+        },
+        {
+          "source": "sample_policy.pdf",
+          "page": 1,
+          "chunk_id": "0ab6aad6e8966c5964c1"
+        },
+        {
+          "source": "sample_policy.pdf",
+          "page": 2,
+          "chunk_id": "38e8a642e0f695cf0262"
+        }
+      ],
+      "retrieved_chunks": 3
+    }
+  ]
+}

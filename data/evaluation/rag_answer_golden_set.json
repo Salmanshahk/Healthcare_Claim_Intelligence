@@ -8,9 +8,10 @@
       "continuous coverage"
     ],
     "contradictory_claims": [
-      "immediately covered",
-      "no waiting period",
-      "24 months"
+    "pre-existing diseases have a 24-month waiting period",
+    "pre-existing diseases are covered after 24 months",
+    "pre-existing diseases are covered immediately",
+    "no waiting period applies to pre-existing diseases"
     ]
   },
   {
@@ -26,8 +27,19 @@
     "contradictory_claims": [
       "automatically rejected",
       "automatically denied",
-      "immediate final denial"
-    ]
+      "immediate final denial",
+      "must mark the claim",
+      "must request the missing document"
+    ],
+    "required_fact_alternatives": {
+      "not automatically": [
+        "not automatically",
+        "not an automatic denial",
+        "rather than automatically denied",
+        "should not automatically result in denial",
+        "does not automatically result in denial"
+      ]
+    }
   },
   {
     "id": "ANS003",
